@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(ClassicLook VERSION 1.0.0 LANGUAGES C CXX)
+project(ClassicLook VERSION 1.2.0 LANGUAGES C CXX)
 
 # Add JUCE (7 or 8) before this directory; the app chooses the version.
 if(NOT COMMAND juce_add_module)
@@ -24,6 +24,7 @@ if(PROJECT_IS_TOP_LEVEL)
   target_compile_definitions(classic_look_test PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
   target_link_libraries(classic_look_test PRIVATE classic::classic_look
     juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+  target_compile_definitions(classic_look_test PRIVATE THEMES_JSON="${CMAKE_CURRENT_SOURCE_DIR}/themes.json")
   enable_testing()
   add_test(NAME classic_look COMMAND classic_look_test)
 endif()
