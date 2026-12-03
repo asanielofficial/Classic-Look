@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.22)
+project(ClassicLookImGui VERSION 1.2.0 LANGUAGES CXX)
+
+# Header-only. Link it after Dear ImGui is available as a target, and include <classic_look/classic_imgui.h>.
+add_library(classic_look_imgui INTERFACE)
+add_library(classic::imgui ALIAS classic_look_imgui)
+target_include_directories(classic_look_imgui INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_features(classic_look_imgui INTERFACE cxx_std_17)
+
+if(PROJECT_IS_TOP_LEVEL)
+  enable_testing()
+  add_executable(classic_core_test tests/classic_core_test.cpp)
+  target_include_directories(classic_core_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} tests)
+  add_test(NAME core COMMAND classic_core_test)
+
+  set(IMGUI_DIR "" CACHE PATH "Local Dear ImGui checkout")
+  if(NOT IMGUI_DIR)
+    include(FetchContent)
+    FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG v1.91.9 GIT_SHALLOW ON)
+    FetchContent_MakeAvailable(imgui)
+    set(IMGUI_DIR ${imgui_SOURCE_DIR})
+  endif()
+  add_library(imgui_lib STATIC ${IMGUI_DIR}/imgui.cpp ${IMGUI_DIR}/imgui_draw.cpp ${IMGUI_DIR}/imgui_tables.cpp ${IMGUI_DIR}/imgui_widgets.cpp)
+  target_include_directories(imgui_lib PUBLIC ${IMGUI_DIR})
+  add_executable(classic_imgui_test tests/imgui_test.cpp)
+  target_link_libraries(classic_imgui_test PRIVATE classic::imgui imgui_lib)
+  add_test(NAME imgui COMMAND classic_imgui_test)
+endif()

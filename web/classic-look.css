@@ -1,0 +1,58 @@
+/* Classic Look controls. Needs the custom properties that applyToDocument() sets (--face, --window, ...)
+   and the data-style attribute. Add the class "classic" to a container, or use the page as a whole. */
+:root { --classic-font: Tahoma, Geneva, "Segoe UI", system-ui, sans-serif; }
+
+.classic, body.classic { background: var(--face); color: var(--text); font: 13px/1.3 var(--classic-font); }
+
+/* Edges: two 1px rings for bevel, one outline for luna and aero */
+.classic-raised { background: var(--face); border: 0; border-radius: 0;
+  box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--edge), inset -2px -2px var(--shadow), inset 2px 2px var(--light); }
+.classic-sunken { background: var(--window); color: var(--text); border: 0; border-radius: 0;
+  box-shadow: inset -1px -1px var(--edge), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark); }
+[data-style="luna"] .classic-raised, [data-style="aero"] .classic-raised { box-shadow: inset 0 0 0 1px var(--shadow); }
+[data-style="luna"] .classic-sunken, [data-style="aero"] .classic-sunken { box-shadow: inset 0 0 0 1px var(--border); }
+
+/* Buttons */
+.classic button, button.classic { font: inherit; color: var(--text); padding: 4px 16px; min-width: 80px; min-height: 24px; cursor: default;
+  background: var(--face); border: 0; border-radius: 0;
+  box-shadow: inset -1px -1px var(--dark), inset 1px 1px var(--edge), inset -2px -2px var(--shadow), inset 2px 2px var(--light); }
+.classic button:active { box-shadow: inset -1px -1px var(--edge), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark); }
+[data-style="luna"] .classic button, [data-style="aero"] .classic button { border-radius: 3px; box-shadow: none;
+  border: 1px solid var(--button-outline); background: linear-gradient(var(--button-top), var(--button-bottom)); }
+[data-style="aero"] .classic button { background: linear-gradient(var(--button-top), color-mix(in srgb, var(--button-top), #000 3%) 48%, color-mix(in srgb, var(--button-bottom), #fff 5%) 52%, var(--button-bottom)); }
+[data-style="luna"] .classic button:hover { box-shadow: inset 0 0 0 1.5px var(--hover); }
+[data-style="aero"] .classic button:hover { border-color: var(--hover); background: linear-gradient(var(--hover-top), var(--hover-bottom)); }
+[data-style="luna"] .classic button:active, [data-style="aero"] .classic button:active { box-shadow: none;
+  background: linear-gradient(color-mix(in srgb, var(--button-bottom), #000 8%), color-mix(in srgb, var(--button-top), #000 8%)); }
+.classic button:disabled { color: color-mix(in srgb, var(--text), var(--face) 50%); }
+
+/* Fields */
+.classic input[type="text"], .classic input[type="search"], .classic select, .classic textarea { font: inherit; color: var(--text); padding: 3px 4px;
+  background: var(--window); border: 0; border-radius: 0;
+  box-shadow: inset -1px -1px var(--edge), inset 1px 1px var(--shadow), inset -2px -2px var(--light), inset 2px 2px var(--dark); }
+[data-style="luna"] .classic input[type="text"], [data-style="aero"] .classic input[type="text"],
+[data-style="luna"] .classic select, [data-style="aero"] .classic select { box-shadow: inset 0 0 0 1px var(--border); }
+.classic ::selection { background: var(--selection); color: var(--selection-text); }
+.classic input[type="checkbox"], .classic input[type="radio"] { accent-color: var(--selection); }
+
+/* Window with a title bar */
+.classic-window { background: var(--face); }
+.classic-titlebar { display: flex; align-items: center; justify-content: space-between; height: 22px; padding: 0 4px; font-weight: bold;
+  color: var(--title-text); background: linear-gradient(90deg, var(--title1), var(--title2)); }
+[data-style="luna"] .classic-titlebar, [data-style="aero"] .classic-titlebar { background: linear-gradient(var(--title1), var(--title2)); }
+
+/* Lists and menus */
+.classic-list { background: var(--window); color: var(--text); margin: 0; padding: 0; list-style: none; }
+.classic-list > li { padding: 2px 6px; }
+.classic-list > li[aria-selected="true"], .classic-menu > li:hover { background: var(--selection); color: var(--selection-text); }
+.classic-menu { margin: 0; padding: 2px; list-style: none; background: var(--face); }
+[data-style="luna"] .classic-menu, [data-style="aero"] .classic-menu { background: var(--window); }
+.classic-menu > li { padding: 3px 18px; }
+
+/* Progress bar: blocks 8 wide with a 2px gap */
+.classic-progress { height: 18px; padding: 3px; background: var(--face); box-sizing: border-box; }
+.classic-progress > span { display: block; height: 100%; width: var(--value, 50%);
+  background: repeating-linear-gradient(90deg, var(--selection) 0 8px, transparent 8px 10px); }
+
+.classic-wave { color: var(--wave); }
+.classic-tooltip { background: var(--tooltip); color: var(--tooltip-text); border: 1px solid var(--tooltip-outline); padding: 2px 6px; display: inline-block; }

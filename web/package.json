@@ -1,0 +1,11 @@
+{
+  "name": "classic-look",
+  "version": "1.2.0",
+  "description": "Windows Classic, Luna and Aero themes, each light and dark, with a Color setting.",
+  "type": "module",
+  "main": "src/classic-look.js",
+  "exports": { ".": "./src/classic-look.js", "./classic-look.css": "./classic-look.css" },
+  "files": ["src", "classic-look.css"],
+  "scripts": { "test": "node --test test/*.test.js" },
+  "license": "GPL-3.0"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Look demo</title>
+<link rel="stylesheet" href="../classic-look.css">
+<style>
+  body { margin: 0; padding: 16px; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+  .classic-window { max-width: 520px; padding-bottom: 8px; }
+  .classic-window > .body { padding: 8px 12px; }
+</style>
+</head>
+<body class="classic">
+<div class="classic-window classic-raised">
+  <div class="classic-titlebar"><span>Classic Look</span><span>_ □ ✕</span></div>
+  <div class="body">
+    <div class="row">
+      <label>Mode <select id="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label>Theme <select id="theme"></select></label>
+      <label>Color <select id="colour"></select></label>
+    </div>
+    <div class="row"><button>Button</button><button disabled>Disabled</button><input type="text" value="Text field" size="14">
+      <label><input type="checkbox" checked> Check</label></div>
+    <div class="row"><ul class="classic-list classic-sunken" style="width:180px"><li>kick.wav</li><li aria-selected="true">snare.wav</li><li>pad_Am.wav</li></ul>
+      <ul class="classic-menu classic-raised"><li>File</li><li>Edit</li></ul></div>
+    <div class="classic-progress classic-sunken" style="--value:60%"><span></span></div>
+    <p><span class="classic-wave">▁▃▅▇▅▃▁</span> <span class="classic-tooltip">Tooltip</span></p>
+  </div>
+</div>
+<script type="module">
+  import { themes, colourChoices, loadChoice, saveChoice, applyToDocument } from '../src/classic-look.js';
+  const choice = loadChoice();
+  const $ = (id) => document.getElementById(id);
+  const fill = (el, items, current) => { el.innerHTML = ''; for (const i of items) el.add(new Option(i.name, i.id, false, i.id === current)); };
+  fill($('theme'), themes(), choice.theme);
+  fill($('colour'), colourChoices(), choice.colour);
+  $('mode').value = choice.darkMode ? 'dark' : 'light';
+  const update = () => {
+    choice.theme = $('theme').value; choice.colour = $('colour').value; choice.darkMode = $('mode').value === 'dark';
+    applyToDocument(choice); saveChoice(choice);
+  };
+  for (const id of ['mode', 'theme', 'colour']) $(id).addEventListener('change', update);
+  update();
+</script>
+</body>
+</html>
