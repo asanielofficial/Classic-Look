@@ -19,7 +19,7 @@
 #include <cmath>
 #include <deque>
 
-#include "classic_Look.h"
+#include "classic_LookAndFeel.h"
 #include "classic_ThemeFile.h"
 #include "classic_ThemeChoice.h"
 #include "classic_ThemeTab.h"

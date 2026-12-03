@@ -200,7 +200,7 @@ CSS for the classic light button and field:
 - An `accent` colour sets `selection`, picks black or white for `selectionText` by contrast, and sets
   `wave` (`brighter(accent, 0.5)` in dark palettes).
 - Keep font size, typeface, corner radius and scrollbar width as settings next to the palettes.
-- A theme needs a light and a dark version. The built-in values in `themes.json` and in `classic_Look.h`
+- A theme needs a light and a dark version. The built-in values in `themes.json` and in `classic_LookAndFeel.h`
   are checked against each other by the module's tests.
 
 ## 8. Checklist
