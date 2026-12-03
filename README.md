@@ -1,155 +1,81 @@
 # Classic Look
 
-The theming from [Samplite Explorer](https://github.com/asanielofficial/Samplite-Explorer) and
-[VialLauncher](https://github.com/asanielofficial/VialLauncher) as one JUCE module.
-Three independent settings, drawn the same on every OS:
+Windows Classic, Luna (XP style) and Aero (7 style) themes for any UI toolkit, as three independent settings:
 
-- **Mode:** Light or Dark.
-- **Theme:** Windows Classic, Luna (XP style) or Aero (7 style).
-- **Color:** Default, Teal, Green, Purple, Red, Orange or Graphite.
+- **Mode:** Light or Dark
+- **Theme:** Windows Classic, Luna or Aero
+- **Color:** Default, Teal, Green, Purple, Red, Orange or Graphite (recolours highlights, title bars and accents)
 
+## Preview
 
-Works with JUCE 7 and 8.
+The JUCE module drawing the Themes tab preview for all 42 combinations (3 themes × 2 modes × 7 colors):
 
-## Add it to an app
+![All 42 combinations of Mode, Theme and Color in the JUCE module](docs/images/juce-all-combinations.png)
 
-Copy this folder into the project (or add it as a git submodule), then, after JUCE is available:
+The web library's demo page: Windows Classic, Luna and Aero in light and dark, each with the Default and Teal colors.
 
-```cmake
-add_subdirectory(classic-look)
-target_link_libraries(MyApp PRIVATE classic::classic_look)
+![Web demo in all three themes, light and dark, with Default and Teal colors](docs/images/web-demo.png)
+
+A custom theme ([`spec/examples/plum.json`](spec/examples/plum.json)) loaded from a JSON file, in light and dark:
+
+![Custom Plum theme in light and dark](docs/images/custom-theme-plum.png)
+
+## Frameworks
+
+Each framework folder is self-contained: copy it into a project, or add this repository as a submodule and point at the folder.
+
+| Folder | Framework | What it has | Tested here |
+|---|---|---|---|
+| [`juce/`](juce) | JUCE 7 and 8 | Full look and feel for every control, Themes tab, menus, theme files, saved settings | Linux, JUCE 7.0.12 and 8.0.4 |
+| [`web/`](web) | Browser / Node (ES modules) | Settings logic, CSS custom properties, controls stylesheet, demo page, theme files | Node 22, Chromium |
+| [`qt/`](qt) | Qt 6 Widgets | `QPalette`, saved settings, menus | Qt 6.4, offscreen |
+| [`dotnet/`](dotnet) | .NET 8 | Settings logic and palettes (no UI adapter yet) | .NET 8 |
+| [`imgui/`](imgui) | Dear ImGui | Style colours, menu | ImGui 1.91.9, no renderer |
+| [`egui/`](egui) | Rust, egui 0.38 | Settings logic; egui adapter behind the `egui` feature | Rust 1.97 |
+
+Only JUCE and the web folder draw the bevels and gradients of the three styles. The others apply colours, rounding and borders;
+exact bevels need a custom style in those toolkits. Tests ran on Linux only: Windows, macOS, real displays and GitHub Actions are untested.
+
+## Layout
+
+```
+spec/       The specification: THEMING.md, themes.json (source of all colours), golden.json, examples/
+shared/cpp/ The C++ core used by qt/ and imgui/ (copied into each by tools/generate.py)
+tools/      generate.py: writes every framework's built-in colours from spec/themes.json
+juce/ web/ qt/ dotnet/ imgui/ egui/
 ```
 
-Apps using `juce_generate_juce_header` get it through `<JuceHeader.h>`. Otherwise:
+## One source of truth
 
-```cpp
-#include <classic_look/classic_look.h>
-```
+`spec/themes.json` holds every colour. `python3 tools/generate.py` writes each framework's built-in tokens from it, and
+`python3 tools/generate.py --check` fails if any generated file is out of date. The JUCE module keeps its palettes in C++;
+its tests check that they match `themes.json`.
 
-## Use it
-
-```cpp
-classic::Look look;           // lives as long as the application
-classic::ThemeChoice choice;
-
-juce::LookAndFeel::setDefaultLookAndFeel (&look);
-choice.load (settingsFile);   // a juce::PropertiesFile
-classic::apply (look, choice);
-
-// in your menu
-classic::addMenuItems (menu, choice, darkCmd, themeCmd, colourCmd);   // keep the id ranges apart
-if (classic::handleMenuCommand (command, choice, darkCmd, themeCmd, colourCmd))
-{
-    classic::apply (look, choice);
-    choice.save (settingsFile);
-}
-
-// in your Preferences window; getPreferredHeight() says how tall it needs to be
-classic::ThemeTab themesPage { editedChoice, { "kick.wav", "snare.wav", "pad_Am.wav" } };
-```
-
-Set `juce::LookAndFeel::setDefaultLookAndFeel (nullptr)` before `look` is destroyed.
-Components that cache colours should refresh them in `lookAndFeelChanged()`.
-For custom painting use `classic::pal()`, `classic::bevel()`, `classic::raised()` and `classic::font()`.
-
-## Color
-
-`ThemeChoice::colour` is `"default"` or a colour id. Default keeps the theme's own colours. Any other choice
-sets the selection, selected text and waveform, and gives title bars, field borders and (in luna and aero)
-button accents the new hue at their old lightness. Backgrounds and normal text do not change, nor does
-Luna's orange hover ring or the red close button.
-
-Add your own with `classic::addColourChoice ({ "pink", "Pink", juce::Colour (0xffc2185b) })`, or in a theme file:
-
-```json
-{ "colours": [ { "id": "pink", "name": "Pink", "value": "#c2185b" } ] }
-```
-
-For custom painting of a specific combination, use `classic::makePalette (theme, darkMode, colour)`.
-
-## Customise
-
-Do this at startup, before creating windows and before `classic::apply`, so a saved custom theme is found.
-
-### Themes from a file
-
-```cpp
-const auto result = classic::loadThemes (themeFile);   // a juce::File or JSON text
-if (result.failed())
-    DBG (result.getErrorMessage());                    // nothing was changed
-```
-
-[examples/plum.json](examples/plum.json) is a complete file. Only the `id` is required:
-
-| Key | Meaning |
-|---|---|
-| `id` | Saved in settings. An existing id (such as `luna`) changes that theme. |
-| `name` | Shown in menus and Preferences |
-| `base` | Theme to start from. Default: the same id if it exists, else `classic`. |
-| `style` | `bevel`, `luna` or `aero` |
-| `accent` | Sets `selection`, `selectionText` and `wave` from one colour, for both modes or inside one |
-| `light`, `dark` | Colours by token name, `#rrggbb` or `#aarrggbb`. These win over `accent`. |
-
-Unknown colour names and malformed values are reported, so typos do not pass silently.
-
-### Themes in code
-
-```cpp
-auto light = classic::withAccent (classic::find ("luna", false), juce::Colours::teal);
-light.id = "teal";
-light.name = "Teal";
-classic::addTheme (light, classic::withAccent (classic::find ("luna", true), juce::Colours::teal));
-```
-
-### Fonts and sizes
-
-```cpp
-classic::metrics().fontSize = 15.0f;
-classic::metrics().typeface = "Verdana";
-classic::metrics().cornerSize = 0.0f;       // square buttons in luna and aero
-classic::metrics().scrollbarWidth = 14;
-```
-
-Set these before creating `classic::Look`. Control heights in your own layouts do not scale with the font.
-
-### Colour tokens
-
-17 required: `face, window, text, light, shadow, dark, edge, border, selection, selectionText, title1, title2,
-titleText, wave, buttonTop, buttonBottom, hover`.
-
-9 optional, which otherwise follow the style and mode: `buttonOutline, hoverTop, hoverBottom, closeButton,
-titleButton, titleGlyph, tooltip, tooltipText, tooltipOutline`. A button or title colour has no effect in a
-style that does not use it.
-
-`classic::contrastRatio (a, b)` checks readability; 4.5 is the usual minimum for text.
-
-### Notes
-
-- Reserve one menu id per theme from `themeCmd` and one per colour from `colourCmd`.
-- With more than six themes, `ThemeTab` shows a drop-down instead of radio buttons.
-- After changing themes while running, call `classic::apply` again. Themes cannot be removed.
-
-## Moving an existing app over
-
-1. Delete its `ClassicLook.h` and replace `#include "ClassicLook.h"` as above. `namespace classic`,
-   `Look`, `Palette`, `pal()` and the drawing helpers keep their names.
-   `Palette::id` and `name` are `juce::String` since 1.1.
-2. Optionally replace the app's `ThemeSample` and Themes page with `classic::ThemeTab`, and the theme
-   menu code with `addMenuItems` / `handleMenuCommand`.
-3. Saved settings carry over: `theme` and `darkMode` are unchanged, and the new `colour` key starts as `default`.
-4. To offer Color, use `ThemeTab` and `addMenuItems`; an app's own Themes page and menu will not show it.
-   Store the `colour` value with the app's other settings, and pass it as the third argument of `applyTheme`.
-
-## Other toolkits
-
-[THEMING.md](THEMING.md) describes the same theming for any toolkit, with values in [themes.json](themes.json).
-
-## Tests
+The Color setting is computed (hue shifts at constant luminance, contrast checks), so each port reimplements it. `spec/golden.json` is
+what keeps them honest: the JUCE module writes the palette for every theme, mode and colour (42 palettes, 786 colours), and the C++, JavaScript,
+C# and Rust ports each reproduce all of them exactly. Regenerate it after changing the maths:
 
 ```sh
-cmake -B build            # add -DJUCE_DIR=<checkout> to use a local JUCE
-cmake --build build
-ctest --test-dir build
+cd juce && cmake -B build && cmake --build build --target classic_look_golden
+xvfb-run -a build/classic_look_golden_artefacts/classic_look_golden ../spec/golden.json   # drop xvfb-run where a display exists
+python3 tools/generate.py
 ```
 
-GPL-3.0, as VialLauncher.
+## Changing a colour or adding a theme or colour
+
+1. Edit `spec/themes.json`, then update the matching palette in `juce/classic_look/classic_LookAndFeel.h` (same position, same id).
+2. Regenerate `spec/golden.json` as above, then run `python3 tools/generate.py`.
+3. Run each framework's tests (see its README). If a port's golden test fails, its colour maths differs from JUCE's.
+
+Users and apps can also add themes and colours at run time without editing source: JUCE and the web library load files in the
+`themes.json` format ([`spec/examples/plum.json`](spec/examples/plum.json)); the other frameworks add them in code.
+
+## Adding a framework
+
+Copy the pattern: add a generator function in `tools/generate.py` for the tokens, port `withColour` from the JUCE module
+(it is about 40 lines, and `spec/THEMING.md` section 2 describes it), and test against `spec/golden.json` with a tolerance of zero.
+Settings keys are always `theme`, `darkMode` and `colour`.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).

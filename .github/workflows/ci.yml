@@ -1,0 +1,47 @@
+# Not yet run on GitHub: each job mirrors commands that passed in a Linux container.
+name: CI
+on: [push, pull_request]
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/generate.py --check
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+        working-directory: web
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --features egui
+        working-directory: egui
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet run --project ClassicLook.Tests
+        working-directory: dotnet
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - run: cmake -S qt -B build-qt && cmake --build build-qt && ctest --test-dir build-qt --output-on-failure
+      - run: cmake -S imgui -B build-imgui && cmake --build build-imgui && ctest --test-dir build-imgui --output-on-failure
+  juce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >
+          sudo apt-get update && sudo apt-get install -y xvfb libx11-dev libxext-dev libxrandr-dev libxinerama-dev
+          libxcursor-dev libxcomposite-dev libfreetype6-dev libfontconfig1-dev libasound2-dev libcurl4-openssl-dev
+      - run: cmake -S juce -B build-juce && cmake --build build-juce -j2
+      - run: xvfb-run -a ctest --test-dir build-juce --output-on-failure

@@ -1,13 +1,14 @@
 # Theming instructions
 
 How to give any app this look: web, desktop or mobile, in any toolkit.
-Colour values are in [`themes.json`](themes.json). JUCE apps can use the `classic_look` module here instead.
+Colour values are in [`themes.json`](themes.json). This repository also has ready-made libraries for JUCE, Web, Qt,
+.NET, Dear ImGui and egui: see the [root README](../README.md). This document is the specification they follow.
 
 ## Use with a coding assistant
 
-Add `THEMING.md` and `themes.json` to the project, then ask:
+Add `spec/THEMING.md` and `spec/themes.json` to the project, then ask:
 
-> Theme this app by following THEMING.md, using the values in themes.json. Use semantic tokens only,
+> Theme this app by following THEMING.md, using the values in themes.json (or use the matching library from this repository). Use semantic tokens only,
 > offer Mode, Theme and Color as separate settings, and finish by working through the checklist.
 
 ## 1. Rules
@@ -201,7 +202,8 @@ CSS for the classic light button and field:
   `wave` (`brighter(accent, 0.5)` in dark palettes).
 - Keep font size, typeface, corner radius and scrollbar width as settings next to the palettes.
 - A theme needs a light and a dark version. The built-in values in `themes.json` and in `classic_LookAndFeel.h`
-  are checked against each other by the module's tests.
+  are checked against each other by the module's tests. Every other framework is generated from `themes.json`
+  and tested against `golden.json`, the palettes the JUCE module produces for every combination (see the root README).
 
 ## 8. Checklist
 
