@@ -11,6 +11,8 @@ Three independent settings, drawn the same on every OS:
 
 Works with JUCE 7 and 8.
 
+![All 42 combinations of Mode, Theme and Color](../docs/images/juce-all-combinations.png)
+
 ## Add it to an app
 
 Copy this folder into the project (or add it as a git submodule), then, after JUCE is available:

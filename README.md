@@ -6,6 +6,22 @@ Windows Classic, Luna (XP style) and Aero (7 style) themes for any UI toolkit, a
 - **Theme:** Windows Classic, Luna or Aero
 - **Color:** Default, Teal, Green, Purple, Red, Orange or Graphite (recolours highlights, title bars and accents)
 
+## Preview
+
+The JUCE module drawing the Themes tab preview for all 42 combinations (3 themes × 2 modes × 7 colors):
+
+![All 42 combinations of Mode, Theme and Color in the JUCE module](docs/images/juce-all-combinations.png)
+
+The web library's demo page: Windows Classic, Luna and Aero in light and dark, each with the Default and Teal colors.
+
+![Web demo in all three themes, light and dark, with Default and Teal colors](docs/images/web-demo.png)
+
+A custom theme ([`spec/examples/plum.json`](spec/examples/plum.json)) loaded from a JSON file, in light and dark:
+
+![Custom Plum theme in light and dark](docs/images/custom-theme-plum.png)
+
+## Frameworks
+
 Each framework folder is self-contained: copy it into a project, or add this repository as a submodule and point at the folder.
 
 | Folder | Framework | What it has | Tested here |

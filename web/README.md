@@ -2,6 +2,8 @@
 
 ES modules, no dependencies. Colours match the JUCE module exactly (tested against `spec/golden.json`).
 
+![Web demo in all three themes, light and dark](../docs/images/web-demo.png)
+
 ```html
 <link rel="stylesheet" href="classic-look.css">
 <body class="classic">
