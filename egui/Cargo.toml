@@ -4,7 +4,7 @@ version = "1.2.0"
 edition = "2021"
 rust-version = "1.77"
 description = "Windows Classic, Luna and Aero themes, each light and dark, with a Color setting."
-license = "GPL-3.0-only"
+license = "MIT"
 
 [features]
 default = []

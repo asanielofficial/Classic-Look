@@ -155,4 +155,4 @@ cmake --build build
 ctest --test-dir build
 ```
 
-GPL-3.0, as VialLauncher.
+MIT. See the [LICENSE](../LICENSE).

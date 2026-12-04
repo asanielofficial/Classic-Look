@@ -7,5 +7,5 @@
   "exports": { ".": "./src/classic-look.js", "./classic-look.css": "./classic-look.css" },
   "files": ["src", "classic-look.css"],
   "scripts": { "test": "node --test test/*.test.js" },
-  "license": "GPL-3.0"
+  "license": "MIT"
 }

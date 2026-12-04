@@ -6,7 +6,7 @@
     <LangVersion>latest</LangVersion>
     <Version>1.2.0</Version>
     <Description>Windows Classic, Luna and Aero themes, each light and dark, with a Color setting. No dependencies.</Description>
-    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 </Project>
