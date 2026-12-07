@@ -1,9 +1,9 @@
 # Classic Look
 
-Windows Classic, Luna (XP style) and Aero (7 style) themes for any UI toolkit, as three independent settings:
+Bevel, Gel and Glass themes for any UI toolkit, as three independent settings:
 
 - **Mode:** Light or Dark
-- **Theme:** Windows Classic, Luna or Aero
+- **Theme:** Bevel, Gel or Glass
 - **Color:** Default, Teal, Green, Purple, Red, Orange or Graphite (recolours highlights, title bars and accents)
 
 ## Preview
@@ -12,7 +12,7 @@ The JUCE module drawing the Themes tab preview for all 42 combinations (3 themes
 
 ![All 42 combinations of Mode, Theme and Color in the JUCE module](docs/images/juce-all-combinations.png)
 
-The web library's demo page: Windows Classic, Luna and Aero in light and dark, each with the Default and Teal colors.
+The web library's demo page: Bevel, Gel and Glass in light and dark, each with the Default and Teal colors.
 
 ![Web demo in all three themes, light and dark, with Default and Teal colors](docs/images/web-demo.png)
 

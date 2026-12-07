@@ -5,7 +5,7 @@ The theming from [Samplite Explorer](https://github.com/asanielofficial/Samplite
 Three independent settings, drawn the same on every OS:
 
 - **Mode:** Light or Dark.
-- **Theme:** Windows Classic, Luna (XP style) or Aero (7 style).
+- **Theme:** Bevel, Gel or Glass.
 - **Color:** Default, Teal, Green, Purple, Red, Orange or Graphite.
 
 
@@ -57,9 +57,9 @@ For custom painting use `classic::pal()`, `classic::bevel()`, `classic::raised()
 ## Color
 
 `ThemeChoice::colour` is `"default"` or a colour id. Default keeps the theme's own colours. Any other choice
-sets the selection, selected text and waveform, and gives title bars, field borders and (in luna and aero)
+sets the selection, selected text and waveform, and gives title bars, field borders and (in gel and glass)
 button accents the new hue at their old lightness. Backgrounds and normal text do not change, nor does
-Luna's orange hover ring or the red close button.
+Gel's orange hover ring or the red close button.
 
 Add your own with `classic::addColourChoice ({ "pink", "Pink", juce::Colour (0xffc2185b) })`, or in a theme file:
 
@@ -85,10 +85,10 @@ if (result.failed())
 
 | Key | Meaning |
 |---|---|
-| `id` | Saved in settings. An existing id (such as `luna`) changes that theme. |
+| `id` | Saved in settings. An existing id (such as `gel`) changes that theme. |
 | `name` | Shown in menus and Preferences |
-| `base` | Theme to start from. Default: the same id if it exists, else `classic`. |
-| `style` | `bevel`, `luna` or `aero` |
+| `base` | Theme to start from. Default: the same id if it exists, else `bevel`. |
+| `style` | `bevel`, `gel` or `glass` |
 | `accent` | Sets `selection`, `selectionText` and `wave` from one colour, for both modes or inside one |
 | `light`, `dark` | Colours by token name, `#rrggbb` or `#aarrggbb`. These win over `accent`. |
 
@@ -97,10 +97,10 @@ Unknown colour names and malformed values are reported, so typos do not pass sil
 ### Themes in code
 
 ```cpp
-auto light = classic::withAccent (classic::find ("luna", false), juce::Colours::teal);
+auto light = classic::withAccent (classic::find ("gel", false), juce::Colours::teal);
 light.id = "teal";
 light.name = "Teal";
-classic::addTheme (light, classic::withAccent (classic::find ("luna", true), juce::Colours::teal));
+classic::addTheme (light, classic::withAccent (classic::find ("gel", true), juce::Colours::teal));
 ```
 
 ### Fonts and sizes
@@ -108,7 +108,7 @@ classic::addTheme (light, classic::withAccent (classic::find ("luna", true), juc
 ```cpp
 classic::metrics().fontSize = 15.0f;
 classic::metrics().typeface = "Verdana";
-classic::metrics().cornerSize = 0.0f;       // square buttons in luna and aero
+classic::metrics().cornerSize = 0.0f;       // square buttons in gel and glass
 classic::metrics().scrollbarWidth = 14;
 ```
 

@@ -3,7 +3,7 @@ namespace ClassicLook;
 public sealed record ColourChoice(string Id, string Name, Colour Colour);
 
 /// <summary>The user's three settings. Saved under the keys theme, darkMode and colour, as in the other frameworks.</summary>
-public sealed record ThemeChoice(string Theme = "classic", bool DarkMode = false, string Colour = "default")
+public sealed record ThemeChoice(string Theme = "bevel", bool DarkMode = false, string Colour = "default")
 {
     public static ThemeChoice Load(string path)
     {
@@ -13,7 +13,7 @@ public sealed record ThemeChoice(string Theme = "classic", bool DarkMode = false
             var r = doc.RootElement;
             string Text(string key, string fallback) => r.TryGetProperty(key, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString()! : fallback;
             bool dark = r.TryGetProperty("darkMode", out var d) && d.ValueKind == System.Text.Json.JsonValueKind.True;
-            return new ThemeChoice(Text("theme", "classic"), dark, Text("colour", "default"));
+            return new ThemeChoice(Text("theme", "bevel"), dark, Text("colour", "default"));
         }
         catch (Exception e) when (e is IOException or System.Text.Json.JsonException or UnauthorizedAccessException)
         {
@@ -45,14 +45,17 @@ public static class Themes
         return p;
     }
 
-    public static Style StyleFrom(string s) => s == "luna" ? Style.Luna : s == "aero" ? Style.Aero : Style.Bevel;
+    public static Style StyleFrom(string s) => s is "gel" or "luna" ? Style.Gel : s is "glass" or "aero" ? Style.Glass : Style.Bevel;
+
+    /// <summary>Ids from earlier versions still work: classic is bevel, luna is gel, aero is glass.</summary>
+    public static string CanonicalId(string id) => id switch { "classic" => "bevel", "luna" => "gel", "aero" => "glass", _ => id };
 
     public static IReadOnlyList<Palette> All(bool darkMode = false) => darkMode ? dark : light;
     public static IReadOnlyList<ColourChoice> ColourChoices => colours;
-    public static bool Contains(string id) => light.Any(t => t.Id == id);
+    public static bool Contains(string id) => light.Any(t => t.Id == CanonicalId(id));
 
     /// <summary>The theme with this id, or the first theme if there is none.</summary>
-    public static Palette Find(string id, bool darkMode = false) => All(darkMode).FirstOrDefault(t => t.Id == id) ?? All(darkMode)[0];
+    public static Palette Find(string id, bool darkMode = false) => All(darkMode).FirstOrDefault(t => t.Id == CanonicalId(id)) ?? All(darkMode)[0];
 
     /// <summary>Adds a theme, or replaces the one with the same id.</summary>
     public static void AddTheme(Palette lightPalette, Palette darkPalette)
@@ -96,7 +99,7 @@ public static class Themes
         var (hue, saturation, _) = ColourMath.ToHsb(colour);
         float strength = Math.Min(1.0f, saturation * 2.0f); // muted for greyish colours
         Colour Tint(Colour c) => ColourMath.WithHueAtSameLuminance(c, hue, ColourMath.ToHsb(c).Saturation * strength);
-        bool isDark = IsDark(original), luna = original.Style == Style.Luna, aero = original.Style == Style.Aero;
+        bool isDark = IsDark(original), gel = original.Style == Style.Gel, glass = original.Style == Style.Glass;
 
         p.Title1 = Tint(original.Title1);
         p.Title2 = Tint(original.Title2);
@@ -104,13 +107,13 @@ public static class Themes
         if (Worst(p.TitleText) < 3.0f) p.TitleText = Worst(Colour.White) >= Worst(Colour.Black) ? Colour.White : Colour.Black;
 
         p.Border = Tint(original.Border);
-        if (luna || aero)
+        if (gel || glass)
         {
-            var outline = luna ? Colour.Rgb(isDark ? 0x6d8fc2u : 0x24518fu) : original.Dark;
+            var outline = gel ? Colour.Rgb(isDark ? 0x6d8fc2u : 0x24518fu) : original.Dark;
             p.ButtonOutline = Tint(OrElse(original.ButtonOutline, outline));
-            p.TitleButton = Tint(OrElse(original.TitleButton, Colour.Rgb(luna ? 0x2f6feau : isDark ? 0x46627fu : 0xbdd3eau)));
+            p.TitleButton = Tint(OrElse(original.TitleButton, Colour.Rgb(gel ? 0x2f6feau : isDark ? 0x46627fu : 0xbdd3eau)));
         }
-        if (aero) // luna keeps its contrasting hover ring
+        if (glass) // gel keeps its contrasting hover ring
         {
             p.Hover = Tint(original.Hover);
             p.HoverTop = Tint(OrElse(original.HoverTop, Colour.Rgb(isDark ? 0x40637fu : 0xeaf6fdu)));

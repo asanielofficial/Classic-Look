@@ -14,7 +14,7 @@
 
 namespace classic
 {
-enum class Style { Bevel, Luna, Aero };
+enum class Style { Bevel, Gel, Glass };
 
 struct Colour
 {
@@ -80,7 +80,7 @@ struct ColourChoice
 
 struct ThemeChoice
 {
-    std::string theme = "classic";
+    std::string theme = "bevel";
     bool darkMode = false;
     std::string colour = "default";
     bool operator== (const ThemeChoice& o) const { return theme == o.theme && darkMode == o.darkMode && colour == o.colour; }
@@ -220,7 +220,7 @@ inline Palette withColour (const Palette& original, Colour colour)
     const auto hsb = detail::toHSB (colour);
     const float strength = std::min (1.0f, hsb.saturation * 2.0f); // muted for greyish colours
     auto tint = [&] (Colour c) { return detail::withHueAtSameLuminance (c, hsb.hue, detail::toHSB (c).saturation * strength); };
-    const bool dark = isDark (original), luna = original.style == Style::Luna, aero = original.style == Style::Aero;
+    const bool dark = isDark (original), gel = original.style == Style::Gel, glass = original.style == Style::Glass;
 
     p.title1 = tint (original.title1);
     p.title2 = tint (original.title2);
@@ -229,14 +229,14 @@ inline Palette withColour (const Palette& original, Colour colour)
         p.titleText = worst (white) >= worst (black) ? white : black;
 
     p.border = tint (original.border);
-    if (luna || aero)
+    if (gel || glass)
     {
-        const auto outline = luna ? Colour::rgb (dark ? 0x6d8fc2 : 0x24518f) : original.dark;
+        const auto outline = gel ? Colour::rgb (dark ? 0x6d8fc2 : 0x24518f) : original.dark;
         p.buttonOutline = tint (orElse (original.buttonOutline, outline));
-        const auto button = Colour::rgb (luna ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea);
+        const auto button = Colour::rgb (gel ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea);
         p.titleButton = tint (orElse (original.titleButton, button));
     }
-    if (aero) // luna keeps its contrasting hover ring
+    if (glass) // gel keeps its contrasting hover ring
     {
         p.hover = tint (original.hover);
         p.hoverTop = tint (orElse (original.hoverTop, Colour::rgb (dark ? 0x40637f : 0xeaf6fd)));
@@ -249,7 +249,10 @@ inline Palette withColour (const Palette& original, Colour colour)
 // The built-in themes and colours, which can be added to.
 namespace detail
 {
-inline Style styleFrom (const std::string& s) { return s == "luna" ? Style::Luna : s == "aero" ? Style::Aero : Style::Bevel; }
+inline Style styleFrom (const std::string& s)
+{
+    return (s == "gel" || s == "luna") ? Style::Gel : (s == "glass" || s == "aero") ? Style::Glass : Style::Bevel;
+}
 
 inline Palette fromTable (const BuiltinTheme& t, bool dark)
 {
@@ -283,15 +286,23 @@ inline Registry& registry() { static Registry r; return r; }
 inline const std::deque<Palette>& themes (bool darkMode = false) { return darkMode ? detail::registry().dark : detail::registry().light; }
 inline const std::deque<ColourChoice>& colourChoices() { return detail::registry().colours; }
 
-// Unknown ids give the first theme.
-inline const Palette& find (const std::string& id, bool darkMode)
+// Ids from earlier versions still work: classic is bevel, luna is gel, aero is glass.
+inline std::string canonicalId (const std::string& id)
 {
+    return id == "classic" ? "bevel" : id == "luna" ? "gel" : id == "aero" ? "glass" : id;
+}
+
+// Unknown ids give the first theme.
+inline const Palette& find (const std::string& rawId, bool darkMode)
+{
+    const auto id = canonicalId (rawId);
     for (auto& t : themes (darkMode)) if (t.id == id) return t;
     return themes (darkMode).front();
 }
 
-inline bool contains (const std::string& id)
+inline bool contains (const std::string& rawId)
 {
+    const auto id = canonicalId (rawId);
     for (auto& t : themes()) if (t.id == id) return true;
     return false;
 }

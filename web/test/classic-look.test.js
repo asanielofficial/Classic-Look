@@ -25,9 +25,9 @@ test('matches the JUCE palettes exactly', () => {
 test('built-ins', () => {
   assert.equal(themes().length, 3);
   assert.equal(colourChoices().length, 7);
-  assert.equal(find('nonsense', true).id, 'classic');
-  assert.equal(makePalette('nonsense', false, 'nonsense').id, 'classic');
-  assert.ok(isDark(find('luna', true)) && !isDark(find('luna', false)));
+  assert.equal(find('nonsense', true).id, 'bevel');
+  assert.equal(makePalette('nonsense', false, 'nonsense').id, 'bevel');
+  assert.ok(isDark(find('gel', true)) && !isDark(find('gel', false)));
   assert.ok(Math.abs(contrastRatio(parseColour('#000000'), parseColour('#ffffff')) - 21) < 0.01);
 });
 
@@ -39,7 +39,7 @@ test('the shipped theme file and example load; bad files change nothing', () => 
   assert.ok(contains('plum'));
   assert.equal(find('plum').name, 'Plum');
   assert.equal(toHex(find('plum').face), '#f4eef6');
-  assert.equal(toHex(find('plum').window), toHex(find('aero').window));
+  assert.equal(toHex(find('plum').window), toHex(find('glass').window));
   assert.equal(toHex(find('plum').selection), '#7b2d8e');
 
   const count = themes().length;
@@ -56,16 +56,16 @@ test('the shipped theme file and example load; bad files change nothing', () => 
 
 test('colours and extra themes', () => {
   loadThemes('{"colours":[{"id":"pink","name":"Pink","value":"#c2185b"}]}');
-  assert.equal(toHex(makePalette('luna', false, 'pink').selection), '#c2185b');
-  const held = find('classic');
-  loadThemes('{"themes":[{"id":"berry","base":"aero","accent":"#7b2d8e","dark":{"selection":"#112233"}},{"id":"berry2","base":"berry","light":{"tooltip":"#80ff0000"}}]}');
-  assert.equal(held, find('classic'));
+  assert.equal(toHex(makePalette('gel', false, 'pink').selection), '#c2185b');
+  const held = find('bevel');
+  loadThemes('{"themes":[{"id":"berry","base":"glass","accent":"#7b2d8e","dark":{"selection":"#112233"}},{"id":"berry2","base":"berry","light":{"tooltip":"#80ff0000"}}]}');
+  assert.equal(held, find('bevel'));
   assert.equal(toHex(find('berry', true).selection), '#112233');
   assert.equal(toHex(find('berry2').tooltip), '#80ff0000');
   addColourChoice({ id: 'default', colour: parseColour('#ff0000') });
   assert.equal(colourChoices()[0].colour, null);
-  const mine = withAccent(find('luna'), parseColour('#008080'));
-  addTheme({ ...mine, id: 'mine', name: 'Mine' }, withAccent(find('luna', true), parseColour('#008080')));
+  const mine = withAccent(find('gel'), parseColour('#008080'));
+  addTheme({ ...mine, id: 'mine', name: 'Mine' }, withAccent(find('gel', true), parseColour('#008080')));
   assert.equal(find('mine', true).name, 'Mine');
 });
 
@@ -79,18 +79,25 @@ test('every combination keeps text readable', () => {
 test('saving and applying', () => {
   const store = new Map();
   const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
-  assert.deepEqual(loadChoice(storage), { theme: 'classic', darkMode: false, colour: 'default' });
-  saveChoice({ theme: 'luna', darkMode: true, colour: 'purple' }, storage);
-  assert.deepEqual(loadChoice(storage), { theme: 'luna', darkMode: true, colour: 'purple' });
-  assert.deepEqual(loadChoice({ getItem() { throw new Error('blocked'); } }), { theme: 'classic', darkMode: false, colour: 'default' });
+  assert.deepEqual(loadChoice(storage), { theme: 'bevel', darkMode: false, colour: 'default' });
+  saveChoice({ theme: 'gel', darkMode: true, colour: 'purple' }, storage);
+  assert.deepEqual(loadChoice(storage), { theme: 'gel', darkMode: true, colour: 'purple' });
+  assert.deepEqual(loadChoice({ getItem() { throw new Error('blocked'); } }), { theme: 'bevel', darkMode: false, colour: 'default' });
 
   const props = {}, attrs = {};
   const root = { style: { setProperty: (k, v) => { props[k] = v; } }, setAttribute: (k, v) => { attrs[k] = v; } };
-  applyToDocument({ theme: 'aero', darkMode: true, colour: 'green' }, root);
+  applyToDocument({ theme: 'glass', darkMode: true, colour: 'green' }, root);
   assert.equal(props['--selection'], '#3a7d32');
   assert.equal(props['--selection-text'], '#ffffff');
   assert.equal(props['--color-scheme'] ?? props['color-scheme'], 'dark');
   assert.ok(props['--button-outline'] && props['--tooltip-outline']);
-  assert.deepEqual(attrs, { 'data-theme': 'aero', 'data-style': 'aero', 'data-mode': 'dark', 'data-colour': 'green' });
-  assert.equal(Object.keys(resolve(find('classic'))).length, tokenNames.length + 3);
+  assert.deepEqual(attrs, { 'data-theme': 'glass', 'data-style': 'glass', 'data-mode': 'dark', 'data-colour': 'green' });
+  assert.equal(Object.keys(resolve(find('bevel'))).length, tokenNames.length + 3);
+});
+
+test('ids from earlier versions still work', () => {
+  assert.equal(find('luna').id, 'gel');
+  assert.equal(find('aero', true).id, 'glass');
+  assert.equal(find('classic').id, 'bevel');
+  assert.ok(contains('aero'));
 });

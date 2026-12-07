@@ -6,7 +6,7 @@ use classic_look::*;
 fn applies_palette_to_context() {
     let registry = Registry::new();
     let ctx = egui::Context::default();
-    let choice = ThemeChoice { theme: "aero".into(), dark_mode: true, colour: "green".into() };
+    let choice = ThemeChoice { theme: "glass".into(), dark_mode: true, colour: "green".into() };
     let p = registry.palette_for(&choice);
     apply(&ctx, &p);
     ctx.set_theme(egui::ThemePreference::Dark);
@@ -16,7 +16,7 @@ fn applies_palette_to_context() {
     assert!(v.dark_mode);
     assert_eq!(v.widgets.inactive.corner_radius, egui::CornerRadius::same(3));
 
-    let classic = visuals(&registry.make_palette("classic", false, "default"));
+    let classic = visuals(&registry.make_palette("bevel", false, "default"));
     assert_eq!(classic.widgets.inactive.corner_radius, egui::CornerRadius::same(0));
     assert_eq!(classic.panel_fill, egui::Color32::from_rgb(0xc0, 0xc0, 0xc0));
     assert!(!classic.dark_mode);

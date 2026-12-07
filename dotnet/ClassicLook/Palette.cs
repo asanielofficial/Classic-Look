@@ -1,6 +1,6 @@
 namespace ClassicLook;
 
-public enum Style { Bevel, Luna, Aero }
+public enum Style { Bevel, Gel, Glass }
 
 /// <summary>One theme in one mode: 17 required colours and 9 optional ones (unset colours follow the style).</summary>
 public sealed class Palette

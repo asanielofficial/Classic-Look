@@ -43,7 +43,7 @@ inline juce::Result readColours (const juce::var& object, Palette& palette, cons
 } // namespace detail
 
 // Adds or replaces the themes, and any "colours", described by the JSON text. Anything a theme leaves out
-// comes from its "base" theme: by default the theme with the same id, else "classic".
+// comes from its "base" theme: by default the theme with the same id, else "bevel".
 // On an error nothing is changed and the result says what is wrong.
 inline juce::Result loadThemes (const juce::String& json)
 {
@@ -76,8 +76,9 @@ inline juce::Result loadThemes (const juce::String& json)
     }
 
     // Looks in this file first, so a theme can build on an earlier one.
-    auto lookUp = [&loaded] (const juce::String& id, Palette& light, Palette& dark)
+    auto lookUp = [&loaded] (const juce::String& rawId, Palette& light, Palette& dark)
     {
+        const auto id = canonicalId (rawId);
         for (auto it = loaded.rbegin(); it != loaded.rend(); ++it)
             if (it->first.id == id) { light = it->first; dark = it->second; return true; }
         if (! contains (id)) return false;
@@ -88,7 +89,7 @@ inline juce::Result loadThemes (const juce::String& json)
 
     for (auto& entry : *list)
     {
-        const auto id = entry["id"].toString();
+        const auto id = canonicalId (entry["id"].toString());
         if (id.isEmpty()) return juce::Result::fail ("Every theme needs an \"id\"");
 
         Palette light, dark;
@@ -99,7 +100,7 @@ inline juce::Result loadThemes (const juce::String& json)
                 return juce::Result::fail (id + ": unknown base \"" + entry["base"].toString() + "\"");
         }
         else if (! existing)
-            lookUp ("classic", light, dark);
+            lookUp ("bevel", light, dark);
 
         const auto name = entry.hasProperty ("name") ? entry["name"].toString()
                           : existing ? find (id, false).name : id;
@@ -107,10 +108,10 @@ inline juce::Result loadThemes (const juce::String& json)
         if (entry.hasProperty ("style"))
         {
             const auto text = entry["style"].toString();
-            if      (text == "bevel") style = Style::bevel;
-            else if (text == "luna")  style = Style::luna;
-            else if (text == "aero")  style = Style::aero;
-            else return juce::Result::fail (id + ": style must be bevel, luna or aero");
+            if      (text == "bevel" || text == "classic") style = Style::bevel;
+            else if (text == "gel" || text == "luna")  style = Style::gel;
+            else if (text == "glass" || text == "aero")  style = Style::glass;
+            else return juce::Result::fail (id + ": style must be bevel, gel or glass");
         }
 
         for (auto* p : { &light, &dark })

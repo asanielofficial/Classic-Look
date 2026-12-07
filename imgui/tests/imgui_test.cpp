@@ -13,7 +13,7 @@ int main()
     io.Fonts->GetTexDataAsRGBA32 (&pixels, &w, &h);
 
     using namespace classic;
-    ThemeChoice choice { "aero", true, "green" };
+    ThemeChoice choice { "glass", true, "green" };
     apply (choice);
     const auto p = makePalette (choice);
     auto same = [] (ImVec4 v, Colour c) { return std::abs (v.x * 255 - c.r) < 0.01f && std::abs (v.y * 255 - c.g) < 0.01f && std::abs (v.z * 255 - c.b) < 0.01f; };
@@ -22,7 +22,7 @@ int main()
     CHECK (same (style.Colors[ImGuiCol_Text], p.text));
     CHECK (same (style.Colors[ImGuiCol_HeaderActive], Colour::rgb (0x3a7d32)));
     CHECK (style.FrameRounding == 3.0f);
-    apply ({ "classic", false, "default" });
+    apply ({ "bevel", false, "default" });
     CHECK (style.FrameRounding == 0.0f && same (style.Colors[ImGuiCol_WindowBg], Colour::rgb (0xc0c0c0)));
 
     // Menus draw inside a frame, and a click on an item changes the choice

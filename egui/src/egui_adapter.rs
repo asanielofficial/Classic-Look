@@ -14,7 +14,7 @@ pub fn visuals(p: &Palette) -> Visuals {
     let outline = if flat { p.dark } else { p.shadow };
     let radius = if flat { 0 } else { 3 };
     let button = if flat { p.face } else { p.button_bottom };
-    let hover = if p.style == Style::Aero && p.hover_top.is_set() { p.hover_top } else if flat { p.face.mix(p.light, 0.5) } else { p.button_top };
+    let hover = if p.style == Style::Glass && p.hover_top.is_set() { p.hover_top } else if flat { p.face.mix(p.light, 0.5) } else { p.button_top };
 
     v.override_text_color = Some(col(p.text));
     v.panel_fill = col(p.face);
@@ -37,7 +37,7 @@ pub fn visuals(p: &Palette) -> Visuals {
     };
     set(&mut v.widgets.noninteractive, p.face, p.shadow);
     set(&mut v.widgets.inactive, button, outline);
-    set(&mut v.widgets.hovered, hover, if p.style == Style::Aero { p.hover } else { outline });
+    set(&mut v.widgets.hovered, hover, if p.style == Style::Glass { p.hover } else { outline });
     set(&mut v.widgets.active, button.mix(p.shadow, 0.3), outline);
     set(&mut v.widgets.open, button.mix(p.shadow, 0.15), outline);
     v

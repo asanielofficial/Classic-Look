@@ -131,7 +131,7 @@ export function withColour(original, colour) {
   const hsb = toHSB(colour);
   const strength = Math.min(1, f(hsb.saturation * 2));
   const tint = (c) => withHueAtSameLuminance(c, hsb.hue, f(toHSB(c).saturation * strength));
-  const dark = isDark(original), luna = original.style === 'luna', aero = original.style === 'aero';
+  const dark = isDark(original), gel = original.style === 'gel', glass = original.style === 'glass';
 
   p.title1 = tint(original.title1);
   p.title2 = tint(original.title2);
@@ -139,12 +139,12 @@ export function withColour(original, colour) {
   if (worst(p.titleText) < 3) p.titleText = worst(WHITE) >= worst(BLACK) ? WHITE : BLACK;
 
   p.border = tint(original.border);
-  if (luna || aero) {
-    const outline = luna ? rgb(dark ? 0x6d8fc2 : 0x24518f) : original.dark;
+  if (gel || glass) {
+    const outline = gel ? rgb(dark ? 0x6d8fc2 : 0x24518f) : original.dark;
     p.buttonOutline = tint(orElse(original.buttonOutline, outline));
-    p.titleButton = tint(orElse(original.titleButton, rgb(luna ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea)));
+    p.titleButton = tint(orElse(original.titleButton, rgb(gel ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea)));
   }
-  if (aero) { // luna keeps its contrasting hover ring
+  if (glass) { // gel keeps its contrasting hover ring
     p.hover = tint(original.hover);
     p.hoverTop = tint(orElse(original.hoverTop, rgb(dark ? 0x40637f : 0xeaf6fd)));
     p.hoverBottom = tint(orElse(original.hoverBottom, rgb(dark ? 0x27465f : 0xa7d9f5)));
@@ -154,14 +154,14 @@ export function withColour(original, colour) {
 
 /** A copy with every optional colour filled in from the style's usual value. */
 export function resolve(p) {
-  const dark = isDark(p), luna = p.style === 'luna';
+  const dark = isDark(p), gel = p.style === 'gel';
   return {
     ...p,
-    buttonOutline: orElse(p.buttonOutline, luna ? rgb(dark ? 0x6d8fc2 : 0x24518f) : p.dark),
+    buttonOutline: orElse(p.buttonOutline, gel ? rgb(dark ? 0x6d8fc2 : 0x24518f) : p.dark),
     hoverTop: orElse(p.hoverTop, rgb(dark ? 0x40637f : 0xeaf6fd)),
     hoverBottom: orElse(p.hoverBottom, rgb(dark ? 0x27465f : 0xa7d9f5)),
-    closeButton: orElse(p.closeButton, rgb(luna ? 0xe0603c : 0xc75050)),
-    titleButton: orElse(p.titleButton, rgb(luna ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea)),
+    closeButton: orElse(p.closeButton, rgb(gel ? 0xe0603c : 0xc75050)),
+    titleButton: orElse(p.titleButton, rgb(gel ? 0x2f6fea : dark ? 0x46627f : 0xbdd3ea)),
     titleGlyph: orElse(p.titleGlyph, WHITE),
     tooltip: orElse(p.tooltip, dark ? p.window : rgb(0xffffe1)),
     tooltipText: orElse(p.tooltipText, p.text),
@@ -185,10 +185,12 @@ const registry = {
 
 export const themes = (dark = false) => (dark ? registry.dark : registry.light);
 export const colourChoices = () => registry.colours;
-export const contains = (id) => registry.light.some((t) => t.id === id);
+/** Ids from earlier versions still work: classic is bevel, luna is gel, aero is glass. */
+export const canonicalId = (id) => ({ classic: 'bevel', luna: 'gel', aero: 'glass' })[id] ?? id;
+export const contains = (id) => registry.light.some((t) => t.id === canonicalId(id));
 
 /** The theme with this id, or the first theme if there is none. */
-export const find = (id, dark = false) => themes(dark).find((t) => t.id === id) ?? themes(dark)[0];
+export const find = (id, dark = false) => themes(dark).find((t) => t.id === canonicalId(id)) ?? themes(dark)[0];
 
 /** Adds a theme, or replaces the one with the same id. */
 export function addTheme(light, dark) {
@@ -215,7 +217,8 @@ export function makePalette(theme, dark = false, colour = 'default') {
 }
 
 // ---- Theme files (same format as spec/themes.json) -----------------------------------------------------
-const STYLES = ['bevel', 'luna', 'aero'];
+const STYLES = ['bevel', 'gel', 'glass'];
+const STYLE_ALIASES = { classic: 'bevel', luna: 'gel', aero: 'glass' };
 
 function readColours(object, palette, where) {
   if (object === undefined) return;
@@ -253,13 +256,13 @@ export function loadThemes(source) {
 
   const loaded = [];
   const lookUp = (id) => {
-    const earlier = [...loaded].reverse().find((t) => t.light.id === id);
+    const earlier = [...loaded].reverse().find((t) => t.light.id === canonicalId(id));
     if (earlier) return { light: earlier.light, dark: earlier.dark };
     return contains(id) ? { light: find(id, false), dark: find(id, true) } : null;
   };
 
   for (const entry of entries) {
-    const id = entry?.id;
+    const id = entry?.id && canonicalId(entry.id);
     if (!id) throw new Error('Every theme needs an "id"');
     const existing = lookUp(id);
     let start = existing;
@@ -271,8 +274,9 @@ export function loadThemes(source) {
     const name = 'name' in entry ? String(entry.name) : existing ? existing.light.name : id;
     let style = start.light.style;
     if ('style' in entry) {
-      if (!STYLES.includes(entry.style)) throw new Error(`${id}: style must be bevel, luna or aero`);
-      style = entry.style;
+      const wanted = STYLE_ALIASES[entry.style] ?? entry.style;
+      if (!STYLES.includes(wanted)) throw new Error(`${id}: style must be bevel, gel or glass`);
+      style = wanted;
     }
     const pair = {};
     for (const mode of ['light', 'dark']) {
@@ -295,7 +299,7 @@ export function loadThemes(source) {
 
 // ---- The user's choice --------------------------------------------------------------------------------
 /** { theme, darkMode, colour }. Same storage keys as the other frameworks. */
-export const defaultChoice = () => ({ theme: 'classic', darkMode: false, colour: 'default' });
+export const defaultChoice = () => ({ theme: 'bevel', darkMode: false, colour: 'default' });
 
 export function loadChoice(storage = globalThis.localStorage) {
   const choice = defaultChoice();

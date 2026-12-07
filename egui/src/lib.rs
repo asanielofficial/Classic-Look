@@ -8,7 +8,7 @@ pub mod egui_adapter;
 pub use tokens::{BuiltinColour, BuiltinTheme};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Style { Bevel, Luna, Aero }
+pub enum Style { Bevel, Gel, Glass }
 
 /// 8-bit RGBA. An all-zero colour means "not set".
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -87,7 +87,7 @@ pub struct ColourChoice { pub id: String, pub name: String, pub colour: Colour }
 pub struct ThemeChoice { pub theme: String, pub dark_mode: bool, pub colour: String }
 
 impl Default for ThemeChoice {
-    fn default() -> Self { Self { theme: "classic".into(), dark_mode: false, colour: "default".into() } }
+    fn default() -> Self { Self { theme: "bevel".into(), dark_mode: false, colour: "default".into() } }
 }
 
 // JUCE's colour maths in single precision, so every framework gives the same results.
@@ -195,7 +195,7 @@ pub fn with_colour(original: &Palette, colour: Colour) -> Palette {
     let strength = (saturation * 2.0).min(1.0); // muted for greyish colours
     let tint = |c: Colour| maths::with_hue_at_same_luminance(c, hue, maths::to_hsb(c).1 * strength);
     let dark = is_dark(original);
-    let (luna, aero) = (original.style == Style::Luna, original.style == Style::Aero);
+    let (gel, glass) = (original.style == Style::Gel, original.style == Style::Glass);
 
     p.title1 = tint(original.title1);
     p.title2 = tint(original.title2);
@@ -204,13 +204,13 @@ pub fn with_colour(original: &Palette, colour: Colour) -> Palette {
         p.title_text = if worst(Colour::WHITE, &p) >= worst(Colour::BLACK, &p) { Colour::WHITE } else { Colour::BLACK };
     }
     p.border = tint(original.border);
-    if luna || aero {
-        let outline = if luna { Colour::rgb(if dark { 0x6d8fc2 } else { 0x24518f }) } else { original.dark };
+    if gel || glass {
+        let outline = if gel { Colour::rgb(if dark { 0x6d8fc2 } else { 0x24518f }) } else { original.dark };
         p.button_outline = tint(or_else(original.button_outline, outline));
-        let button = Colour::rgb(if luna { 0x2f6fea } else if dark { 0x46627f } else { 0xbdd3ea });
+        let button = Colour::rgb(if gel { 0x2f6fea } else if dark { 0x46627f } else { 0xbdd3ea });
         p.title_button = tint(or_else(original.title_button, button));
     }
-    if aero { // luna keeps its contrasting hover ring
+    if glass { // gel keeps its contrasting hover ring
         p.hover = tint(original.hover);
         p.hover_top = tint(or_else(original.hover_top, Colour::rgb(if dark { 0x40637f } else { 0xeaf6fd })));
         p.hover_bottom = tint(or_else(original.hover_bottom, Colour::rgb(if dark { 0x27465f } else { 0xa7d9f5 })));
@@ -221,12 +221,17 @@ pub fn with_colour(original: &Palette, colour: Colour) -> Palette {
 /// The built-in themes and colours, which can be added to.
 pub struct Registry { light: Vec<Palette>, dark: Vec<Palette>, colours: Vec<ColourChoice> }
 
+/// Ids from earlier versions still work: classic is bevel, luna is gel, aero is glass.
+pub fn canonical_id(id: &str) -> &str {
+    match id { "classic" => "bevel", "luna" => "gel", "aero" => "glass", other => other }
+}
+
 impl Default for Registry { fn default() -> Self { Self::new() } }
 
 impl Registry {
     pub fn new() -> Self {
         let from_table = |t: &BuiltinTheme, v: &[u32; 17]| {
-            let style = match t.style { "luna" => Style::Luna, "aero" => Style::Aero, _ => Style::Bevel };
+            let style = match t.style { "gel" | "luna" => Style::Gel, "glass" | "aero" => Style::Glass, _ => Style::Bevel };
             let mut p = Palette::blank(t.id, t.name, style);
             let slots = [&mut p.face, &mut p.window, &mut p.text, &mut p.light, &mut p.shadow, &mut p.dark, &mut p.edge, &mut p.border,
                 &mut p.selection, &mut p.selection_text, &mut p.title1, &mut p.title2, &mut p.title_text, &mut p.wave,
@@ -245,10 +250,11 @@ impl Registry {
 
     pub fn themes(&self, dark_mode: bool) -> &[Palette] { if dark_mode { &self.dark } else { &self.light } }
     pub fn colour_choices(&self) -> &[ColourChoice] { &self.colours }
-    pub fn contains(&self, id: &str) -> bool { self.light.iter().any(|t| t.id == id) }
+    pub fn contains(&self, id: &str) -> bool { let id = canonical_id(id); self.light.iter().any(|t| t.id == id) }
 
     /// The theme with this id, or the first theme if there is none.
     pub fn find(&self, id: &str, dark_mode: bool) -> &Palette {
+        let id = canonical_id(id);
         let list = self.themes(dark_mode);
         list.iter().find(|t| t.id == id).unwrap_or(&list[0])
     }

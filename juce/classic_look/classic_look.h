@@ -5,7 +5,7 @@
   vendor:           asanielofficial
   version:          1.2.0
   name:             Classic Look
-  description:      Windows Classic, Luna and Aero themes, each light and dark.
+  description:      Bevel, Gel and Glass themes, each light and dark.
   license:          MIT
   dependencies:     juce_gui_basics, juce_data_structures
   minimumCppStandard: 17

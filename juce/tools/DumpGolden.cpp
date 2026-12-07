@@ -27,7 +27,7 @@ int main (int, char** argv)
                 entry->setProperty ("theme", t.id);
                 entry->setProperty ("mode", dark ? "dark" : "light");
                 entry->setProperty ("colour", c.id);
-                entry->setProperty ("style", p.style == Style::bevel ? "bevel" : p.style == Style::luna ? "luna" : "aero");
+                entry->setProperty ("style", p.style == Style::bevel ? "bevel" : p.style == Style::gel ? "gel" : "glass");
                 entry->setProperty ("tokens", juce::var (tokens));
                 list.add (juce::var (entry));
             }

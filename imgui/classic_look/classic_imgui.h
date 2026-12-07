@@ -18,9 +18,9 @@ inline void applyPalette (ImGuiStyle& style, const Palette& p)
     const bool flat = p.style == Style::Bevel;
     const auto popup = flat ? p.face : p.window;
     const auto button = flat ? p.face : p.buttonBottom;
-    const auto buttonHover = p.style == Style::Aero ? orElse (p.hoverTop, p.buttonTop) : flat ? mix (p.face, p.light, 0.5f) : p.buttonTop;
+    const auto buttonHover = p.style == Style::Glass ? orElse (p.hoverTop, p.buttonTop) : flat ? mix (p.face, p.light, 0.5f) : p.buttonTop;
     const auto buttonActive = mix (button, p.shadow, 0.3f);
-    const auto outline = flat ? p.dark : p.style == Style::Luna ? orElse (p.buttonOutline, p.shadow) : p.shadow;
+    const auto outline = flat ? p.dark : p.style == Style::Gel ? orElse (p.buttonOutline, p.shadow) : p.shadow;
     const auto grab = mix (p.face, p.shadow, 0.25f);
     auto* c = style.Colors;
 

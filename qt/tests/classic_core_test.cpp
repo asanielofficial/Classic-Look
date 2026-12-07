@@ -37,18 +37,20 @@ int main()
     CHECK (compared > 0 && mismatched == 0);
 
     CHECK (themes().size() == 3 && colourChoices().size() == 7);
-    CHECK (find ("nonsense", true).id == "classic");
+    CHECK (find ("nonsense", true).id == "bevel");
     CHECK (std::abs (contrastRatio (black, white) - 21.0f) < 0.01f);
 
     // Adding themes and colours
-    auto mine = withAccent (find ("luna", false), Colour::rgb (0x008080));
+    auto mine = withAccent (find ("gel", false), Colour::rgb (0x008080));
     mine.id = "mine"; mine.name = "Mine";
-    auto mineDark = withAccent (find ("luna", true), Colour::rgb (0x008080));
-    const auto* held = &find ("classic", false);
+    auto mineDark = withAccent (find ("gel", true), Colour::rgb (0x008080));
+    const auto* held = &find ("bevel", false);
     addTheme (mine, mineDark);
-    CHECK (contains ("mine") && find ("mine", true).id == "mine" && held == &find ("classic", false));
+    CHECK (contains ("mine") && find ("mine", true).id == "mine" && held == &find ("bevel", false));
     addColourChoice ({ "pink", "Pink", Colour::rgb (0xc2185b) });
-    CHECK (makePalette ("luna", false, "pink").selection == Colour::rgb (0xc2185b));
+    CHECK (makePalette ("gel", false, "pink").selection == Colour::rgb (0xc2185b));
+    CHECK (find ("luna", false).id == "gel" && find ("aero", true).id == "glass" && find ("classic", false).id == "bevel");
+    CHECK (contains ("aero") && detail::styleFrom ("luna") == Style::Gel);
     addColourChoice ({ "default", "Hijack", Colour::rgb (0xff0000) });
     CHECK (colourChoices().front().name == "Default");
 

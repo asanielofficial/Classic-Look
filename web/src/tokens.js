@@ -5,8 +5,8 @@ export const builtIn = {
   "version": 1,
   "themes": [
     {
-      "id": "classic",
-      "name": "Windows Classic",
+      "id": "bevel",
+      "name": "Bevel",
       "style": "bevel",
       "light": {
         "face": "#c0c0c0",
@@ -48,9 +48,9 @@ export const builtIn = {
       }
     },
     {
-      "id": "luna",
-      "name": "Luna (XP style)",
-      "style": "luna",
+      "id": "gel",
+      "name": "Gel",
+      "style": "gel",
       "light": {
         "face": "#ece9d8",
         "window": "#ffffff",
@@ -91,9 +91,9 @@ export const builtIn = {
       }
     },
     {
-      "id": "aero",
-      "name": "Aero (7 style)",
-      "style": "aero",
+      "id": "glass",
+      "name": "Glass",
+      "style": "glass",
       "light": {
         "face": "#f0f0f0",
         "window": "#ffffff",

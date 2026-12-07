@@ -6,7 +6,7 @@ ES modules, no dependencies. Colours match the JUCE module exactly (tested again
 
 ```html
 <link rel="stylesheet" href="classic-look.css">
-<body class="classic">
+<body class="bevel">
 <script type="module">
   import { loadChoice, saveChoice, applyToDocument } from './src/classic-look.js';
   const choice = loadChoice();      // { theme, darkMode, colour } from localStorage

@@ -38,16 +38,16 @@ static void testColours()
         }
 
     Look look;
-    look.applyTheme ("aero", true, "green");
+    look.applyTheme ("glass", true, "green");
     CHECK (pal().selection == juce::Colour (0xff3a7d32));
     CHECK (look.findColour (juce::PopupMenu::highlightedBackgroundColourId) == pal().selection);
     {
         Look second; // creating another Look keeps the current choice
-        CHECK (pal().selection == juce::Colour (0xff3a7d32) && pal().id == "aero");
+        CHECK (pal().selection == juce::Colour (0xff3a7d32) && pal().id == "glass");
     }
-    look.applyTheme ("aero", true);
-    CHECK (samePalette (pal(), find ("aero", true)));
-    look.applyTheme ("classic", false);
+    look.applyTheme ("glass", true);
+    CHECK (samePalette (pal(), find ("glass", true)));
+    look.applyTheme ("bevel", false);
 }
 
 static void testCustomisation()
@@ -91,18 +91,18 @@ static void testCustomisation()
     CHECK (colourChoices().size() == builtIn.size());
     CHECK (loadThemes (juce::String (R"({"colours":[{"id":"pink","name":"Pink","value":"#c2185b"}]})")).wasOk());
     CHECK (colourChoices().size() == builtIn.size() + 1 && themes().size() == light.size());
-    CHECK (makePalette ("luna", false, "pink").selection == juce::Colour (0xffc2185b));
+    CHECK (makePalette ("gel", false, "pink").selection == juce::Colour (0xffc2185b));
 
-    const auto* held = &find ("classic", false);
+    const auto* held = &find ("bevel", false);
     CHECK (loadThemes (juce::String (R"({"themes":[
-        {"id":"berry","name":"Berry","base":"aero","accent":"#7b2d8e","light":{"face":"#f4eef6"},"dark":{"selection":"#112233"}},
+        {"id":"berry","name":"Berry","base":"glass","accent":"#7b2d8e","light":{"face":"#f4eef6"},"dark":{"selection":"#112233"}},
         {"id":"berry2","base":"berry","light":{"tooltip":"#80ff0000"}}]})")).wasOk());
     CHECK (themes().size() == light.size() + 2);
-    CHECK (held == &find ("classic", false)); // references survive additions
+    CHECK (held == &find ("bevel", false)); // references survive additions
 
     const auto berry = find ("berry", false);
-    CHECK (berry.name == "Berry" && berry.style == Style::aero);
-    CHECK (berry.face == juce::Colour (0xfff4eef6) && berry.window == find ("aero", false).window);
+    CHECK (berry.name == "Berry" && berry.style == Style::glass);
+    CHECK (berry.face == juce::Colour (0xfff4eef6) && berry.window == find ("glass", false).window);
     CHECK (berry.selection == juce::Colour (0xff7b2d8e) && berry.selectionText == juce::Colours::white);
     CHECK (find ("berry", true).selection == juce::Colour (0xff112233));
     CHECK (find ("berry2", false).face == berry.face && find ("berry2", false).tooltip == juce::Colour (0x80ff0000));
@@ -114,13 +114,13 @@ static void testCustomisation()
     CHECK (find ("berry", false).text == juce::Colour (0xff222222));
 
     CHECK (std::abs (contrastRatio (juce::Colours::black, juce::Colours::white) - 21.0f) < 0.01f);
-    CHECK (withAccent (find ("classic", false), juce::Colours::yellow).selectionText == juce::Colours::black);
+    CHECK (withAccent (find ("bevel", false), juce::Colours::yellow).selectionText == juce::Colours::black);
 
     // a theme built in code
-    auto mine = withAccent (find ("luna", false), juce::Colours::teal);
+    auto mine = withAccent (find ("gel", false), juce::Colours::teal);
     mine.id = "mine";
     mine.name = "Mine";
-    addTheme (mine, withAccent (find ("luna", true), juce::Colours::teal));
+    addTheme (mine, withAccent (find ("gel", true), juce::Colours::teal));
     CHECK (contains ("mine") && find ("mine", true).id == "mine" && find ("mine", true).name == "Mine");
 }
 
@@ -136,24 +136,24 @@ int main()
         CHECK (! isDark (themes (false)[i]));
         CHECK (isDark (themes (true)[i]));
     }
-    CHECK (juce::String (find ("nonsense", true).id) == "classic");
+    CHECK (juce::String (find ("nonsense", true).id) == "bevel");
 
     {
         Look look;
-        look.applyTheme ("aero", true);
-        CHECK (juce::String (pal().id) == "aero" && isDark (pal()));
+        look.applyTheme ("glass", true);
+        CHECK (juce::String (pal().id) == "glass" && isDark (pal()));
         CHECK (look.findColour (juce::Label::textColourId) == pal().text);
 
         juce::LookAndFeel::setDefaultLookAndFeel (&look);
-        apply (look, { "luna", false, "red" });
+        apply (look, { "gel", false, "red" });
         CHECK (pal().selection == juce::Colour (0xffb03038));
-        CHECK (juce::String (pal().id) == "luna" && ! isDark (pal()));
+        CHECK (juce::String (pal().id) == "gel" && ! isDark (pal()));
 
         juce::PopupMenu menu;
-        addMenuItems (menu, { "luna", false }, 10, 100, 200);
+        addMenuItems (menu, { "gel", false }, 10, 100, 200);
         CHECK (menu.getNumItems() == 3);
 
-        ThemeChoice edited { "aero", true, "teal" };
+        ThemeChoice edited { "glass", true, "teal" };
         ThemeTab tab (edited, { "kick.wav", "snare.wav", "pad_Am.wav" });
         tab.setSize (440, 320);
         CHECK (tab.getPreferredHeight() <= 350); // fits the apps' Preferences window
@@ -164,16 +164,16 @@ int main()
     juce::TemporaryFile temp (".xml");
     {
         juce::PropertiesFile file (temp.getFile(), {});
-        ThemeChoice { "luna", true, "purple" }.save (file);
+        ThemeChoice { "gel", true, "purple" }.save (file);
         CHECK (file.saveIfNeeded());
     }
     juce::PropertiesFile file (temp.getFile(), {});
     ThemeChoice choice;
     choice.load (file);
-    CHECK (choice == (ThemeChoice { "luna", true, "purple" }));
+    CHECK (choice == (ThemeChoice { "gel", true, "purple" }));
 
     CHECK (handleMenuCommand (10, choice, 10, 100, 200) && ! choice.darkMode);
-    CHECK (handleMenuCommand (102, choice, 10, 100, 200) && choice.theme == "aero");
+    CHECK (handleMenuCommand (102, choice, 10, 100, 200) && choice.theme == "glass");
     CHECK (! handleMenuCommand (103, choice, 10, 100, 200));
     CHECK (handleMenuCommand (202, choice, 10, 100, 200) && choice.colour == "green");
     CHECK (! handleMenuCommand (207, choice, 10, 100, 200));
@@ -184,13 +184,13 @@ int main()
     {
         Look look;
         juce::LookAndFeel::setDefaultLookAndFeel (&look);
-        ThemeChoice edited { "aero", true };
+        ThemeChoice edited { "glass", true };
         // more than six themes: a drop-down instead of radio buttons
         while (themes().size() < 7)
         {
-            auto extra = find ("classic", false);
+            auto extra = find ("bevel", false);
             extra.id = extra.name = "extra" + juce::String ((int) themes().size());
-            addTheme (extra, find ("classic", true));
+            addTheme (extra, find ("bevel", true));
         }
         ThemeTab crowded (edited);
         CHECK (crowded.getPreferredHeight() == 294);
