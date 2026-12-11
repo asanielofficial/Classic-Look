@@ -75,6 +75,12 @@ static void testCustomisation()
 
     CHECK (loadThemes (juce::File (THEMES_JSON).getSiblingFile ("examples/plum.json")).wasOk());
     CHECK (contains ("plum"));
+    auto near = [] (float a, float b) { return std::abs (a - b) < 1.0e-6f; };
+    CHECK (near (effectsOf (find ("plum", false)).gloss, 0.55f) && near (effectsOf (find ("plum", false)).radius, 3.0f));
+    CHECK (near (effectsOf (find ("bevel", false)).gloss, 0.0f) && near (effectsOf (find ("glass", false)).windowSheen, 0.22f));
+    CHECK (loadThemes (R"({"themes":[{"id":"x","effects":{"shiny":1}}]})").failed());
+    CHECK (loadThemes (R"({"themes":[{"id":"x","effects":{"gloss":2}}]})").failed());
+    CHECK (! contains ("x"));
     light.push_back (find ("plum", false));
 
     // a bad file changes nothing

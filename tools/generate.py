@@ -53,7 +53,7 @@ def cpp_golden():
 def js_tokens():
     data = {"version": 1, "themes": [{"id": t["id"], "name": t["name"], "style": t["style"],
             "light": {k: t["light"][k] for k in REQUIRED}, "dark": {k: t["dark"][k] for k in REQUIRED}} for t in themes],
-            "colours": colours}
+            "effects": spec["effects"], "colours": colours}
     return (f"// {BANNER}\nexport const requiredTokens = {json.dumps(REQUIRED)};\n"
             f"export const optionalTokens = {json.dumps(OPTIONAL)};\n"
             f"export const builtIn = {json.dumps(data, indent=2)};\n")

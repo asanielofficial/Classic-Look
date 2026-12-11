@@ -70,6 +70,9 @@ python3 tools/generate.py
 Users and apps can also add themes and colours at run time without editing source: JUCE and the web library load files in the
 `themes.json` format ([`spec/examples/plum.json`](spec/examples/plum.json)); the other frameworks add them in code.
 
+The `effects` (gloss, highlights, glow, reflections, window gradient) are drawn by the JUCE module and the web stylesheet. The
+Qt, Dear ImGui, egui and .NET ports take the colours only for now; their draw helpers are still to come.
+
 ## Adding a framework
 
 Copy the pattern: add a generator function in `tools/generate.py` for the tokens, port `withColour` from the JUCE module

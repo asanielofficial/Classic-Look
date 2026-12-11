@@ -5,6 +5,22 @@ namespace classic
 {
 enum class Style { bevel, gel, glass };
 
+// The gradients and overlays that give a style its look. A negative value means "use the style's default",
+// so a theme can change one effect and keep the rest. Strengths run from 0 to 1; radii are in pixels.
+struct Effects
+{
+    float radius = -1.0f, titleRadius = -1.0f, gloss = -1.0f, innerHighlight = -1.0f,
+          glow = -1.0f, titleSheen = -1.0f, windowSheen = -1.0f, windowGradient = -1.0f;
+};
+
+template <typename EffectsType, typename F>
+void forEachEffect (EffectsType& e, F&& f)
+{
+    f ("radius", e.radius);           f ("titleRadius", e.titleRadius); f ("gloss", e.gloss);
+    f ("innerHighlight", e.innerHighlight); f ("glow", e.glow);         f ("titleSheen", e.titleSheen);
+    f ("windowSheen", e.windowSheen); f ("windowGradient", e.windowGradient);
+}
+
 struct Palette
 {
     juce::String id, name;
@@ -16,6 +32,8 @@ struct Palette
     // Optional. Left unset, each follows the style and whether the palette is dark.
     juce::Colour buttonOutline {}, hoverTop {}, hoverBottom {}, closeButton {}, titleButton {},
                  titleGlyph {}, tooltip {}, tooltipText {}, tooltipOutline {};
+
+    Effects fx {}; // Optional: the gradients and overlays; see Effects
 };
 
 // Calls f (tokenName, member) for every colour. The names are those used in theme files.
@@ -44,6 +62,22 @@ struct Metrics
 };
 
 inline Metrics& metrics() { static Metrics m; return m; }
+
+// The effects a palette uses: its own where set, else its style's. Keep in step with "effects" in spec/themes.json.
+inline Effects effectsOf (const Palette& p)
+{
+    static const Effects defaults[3] = {
+        { 0.0f, 0.0f, 0.0f,  0.0f,  0.0f, 0.0f,  0.0f,  0.0f  },   // bevel
+        { 3.0f, 7.0f, 0.28f, 0.55f, 0.6f, 0.18f, 0.0f,  0.03f },   // gel
+        { 3.0f, 6.0f, 0.45f, 0.7f,  0.8f, 0.4f,  0.22f, 0.06f } }; // glass
+    auto result = defaults[(int) p.style];
+    float* target[8]; int n = 0;
+    forEachEffect (result, [&] (const char*, float& value) { target[n++] = &value; });
+    auto own = p.fx;
+    n = 0;
+    forEachEffect (own, [&] (const char*, float& mine) { if (mine >= 0.0f) *target[n] = mine; ++n; });
+    return result;
+}
 
 namespace detail
 {
@@ -316,8 +350,38 @@ inline void raised (juce::Graphics& g, juce::Rectangle<int> r, bool down, bool o
         fill.addColour (0.52, bottom.brighter (0.05f));
     }
     g.setGradientFill (fill);
-    const float corner = metrics().cornerSize;
+    const auto fx = effectsOf (p);
+    const float dim = isDark (p) ? 0.5f : 1.0f;
+    const float corner = metrics().cornerSize * fx.radius / 3.0f;
     g.fillRoundedRectangle (area, corner);
+    {
+        // Gloss: the upper half is lighter, softly for gel and with a hard edge for glass.
+        juce::Graphics::ScopedSaveState state (g);
+        g.reduceClipRegion (area.getSmallestIntegerContainer());
+        const auto gloss = area.withHeight (area.getHeight() * (p.style == Style::glass ? 0.5f : 0.55f));
+        const auto sheen = juce::Colours::white.withAlpha (fx.gloss * dim * (down ? 0.3f : 1.0f));
+        if (p.style == Style::glass) { g.setColour (sheen); g.fillRoundedRectangle (gloss.withBottom (gloss.getBottom()), corner); }
+        else
+        {
+            g.setGradientFill (juce::ColourGradient (sheen, 0.0f, gloss.getY(), sheen.withAlpha (0.0f), 0.0f, gloss.getBottom(), false));
+            g.fillRect (gloss);
+        }
+        // Inner highlight: a one-pixel light line just inside the top edge.
+        if (! down)
+        {
+            g.setColour (juce::Colours::white.withAlpha (fx.innerHighlight * dim));
+            g.fillRect (area.getX() + corner * 0.5f, area.getY() + 1.0f, area.getWidth() - corner, 1.0f);
+        }
+    }
+    if (over && fx.glow > 0.0f)
+    {
+        // Hover glow: soft rings fading outwards from the edge.
+        for (int i = 3; i >= 1; --i)
+        {
+            g.setColour (p.hover.withAlpha (fx.glow * 0.18f / (float) i));
+            g.drawRoundedRectangle (area.expanded ((float) i * 0.5f), corner + (float) i * 0.5f, 1.0f);
+        }
+    }
     if (over && p.style == Style::gel)
     {
         g.setColour (p.hover);
@@ -326,6 +390,29 @@ inline void raised (juce::Graphics& g, juce::Rectangle<int> r, bool down, bool o
     const auto outline = p.style == Style::gel ? juce::Colour (isDark (p) ? 0xff6d8fc2 : 0xff24518f) : p.dark;
     g.setColour (p.style == Style::glass && over ? p.hover : orElse (p.buttonOutline, outline));
     g.drawRoundedRectangle (area, corner, 1.0f);
+}
+
+// Paints the window-body overlay: a light-to-face gradient from the top and, where the style has one, a diagonal
+// reflection. Call it from a window or panel's paint(), after filling the background with the palette's face colour.
+inline void paintWindowOverlay (juce::Graphics& g, juce::Rectangle<int> r, const Palette& p = pal())
+{
+    const auto fx = effectsOf (p);
+    if (r.isEmpty()) return;
+    if (fx.windowGradient > 0.0f)
+    {
+        g.setGradientFill (juce::ColourGradient (p.face.interpolatedWith (juce::Colours::white, fx.windowGradient), 0.0f, (float) r.getY(),
+                                                 p.face, 0.0f, (float) r.getY() + 0.6f * (float) r.getHeight(), false));
+        g.fillRect (r);
+    }
+    if (fx.windowSheen > 0.0f)
+    {
+        const auto strength = fx.windowSheen * (isDark (p) ? 0.5f : 1.0f);
+        const auto start = r.getTopLeft().toFloat();
+        const auto end = start + juce::Point<float> (0.38f * (float) r.getWidth(), 0.38f * (float) r.getWidth());
+        g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (strength), start,
+                                                 juce::Colours::white.withAlpha (0.0f), end, false));
+        g.fillRect (r);
+    }
 }
 
 inline juce::Font font (bool bold = false)
@@ -347,6 +434,54 @@ inline int textWidth (const juce::Font& f, const juce::String& text)
    #else
     return juce::roundToInt (f.getStringWidthFloat (text));
    #endif
+}
+
+// Paints a caption bar: the shaded fill, then the style's gloss, reflections and highlight.
+inline void paintCaption (juce::Graphics& g, juce::Rectangle<int> bounds, const Palette& p, bool active)
+{
+    juce::Graphics::ScopedSaveState state (g);
+    g.reduceClipRegion (bounds);
+    g.setOrigin (bounds.getPosition());
+    const int w = bounds.getWidth(), h = bounds.getHeight();
+    const auto first = active ? p.title1 : p.title1.withSaturation (p.title1.getSaturation() * 0.3f);
+    const auto second = active ? p.title2 : p.title2.withSaturation (p.title2.getSaturation() * 0.3f);
+    // Classic captions fade left to right; the later styles shade top to bottom.
+    g.setGradientFill (p.style == Style::bevel ? juce::ColourGradient::horizontal (first, 0.0f, second, (float) w)
+                                               : juce::ColourGradient::vertical (first, 0.0f, second, (float) h));
+    g.fillRect (0, 0, w, h);
+    const auto fx = effectsOf (p);
+    if (p.style != Style::bevel)
+    {
+        const float dim = isDark (p) ? 0.5f : 1.0f;
+        // Gloss: a lighter upper half, with a hard edge for glass and a soft fade for gel.
+        if (p.style == Style::glass)
+        {
+            g.setColour (juce::Colours::white.withAlpha (fx.gloss * dim));
+            g.fillRect (0, 0, w, h / 2);
+        }
+        else
+        {
+            g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (fx.titleSheen * dim), 0.0f, 0.0f,
+                                                     juce::Colours::white.withAlpha (0.0f), 0.0f, (float) h * 0.45f, false));
+            g.fillRect (0, 0, w, h);
+        }
+        // Two soft diagonal reflections across the caption (glass).
+        if (fx.titleSheen > 0.0f && p.style == Style::glass)
+            for (auto [centre, scale] : { std::pair { 0.30f, 1.0f }, std::pair { 0.70f, 0.6f } })
+            {
+                const float x = centre * (float) w, spread = 0.13f * (float) w;
+                juce::Path streak;
+                streak.addQuadrilateral (x - spread, (float) h, x - spread + 0.1f * (float) h, 0.0f,
+                                         x + spread + 0.1f * (float) h, 0.0f, x + spread, (float) h);
+                const auto peak = juce::Colours::white.withAlpha (fx.titleSheen * scale * dim * 0.7f);
+                juce::ColourGradient fade (peak.withAlpha (0.0f), x - spread, 0.0f, peak.withAlpha (0.0f), x + spread, 0.0f, false);
+                fade.addColour (0.5, peak); // brightest down the middle, so the reflection has no hard sides
+                g.setGradientFill (fade);
+                g.fillPath (streak);
+            }
+        g.setColour (juce::Colours::white.withAlpha (fx.innerHighlight * dim));
+        g.fillRect (0, 0, w, 1);
+    }
 }
 
 class Look : public juce::LookAndFeel_V2
@@ -613,18 +748,7 @@ public:
                                      int, int, const juce::Image*, bool) override
     {
         const auto& p = pal();
-        const bool active = window.isActiveWindow();
-        const auto first = active ? p.title1 : p.title1.withSaturation (p.title1.getSaturation() * 0.3f);
-        const auto second = active ? p.title2 : p.title2.withSaturation (p.title2.getSaturation() * 0.3f);
-        // Classic captions fade left to right; the later styles shade top to bottom.
-        g.setGradientFill (p.style == Style::bevel ? juce::ColourGradient::horizontal (first, 0.0f, second, (float) w)
-                                                   : juce::ColourGradient::vertical (first, 0.0f, second, (float) h));
-        g.fillRect (0, 0, w, h);
-        if (p.style == Style::glass)
-        {
-            g.setColour (juce::Colours::white.withAlpha (isDark (p) ? 0.08f : 0.35f));
-            g.fillRect (0, 0, w, h / 2);
-        }
+        paintCaption (g, { 0, 0, w, h }, p, window.isActiveWindow());
         g.setColour (p.titleText);
         g.setFont (font (true));
         g.drawText (window.getName(), 6, 0, w - 70, h, juce::Justification::centredLeft);

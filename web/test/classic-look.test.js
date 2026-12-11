@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   makePalette, themes, colourChoices, find, contains, addTheme, addColourChoice, contrastRatio, withAccent,
-  loadThemes, loadChoice, saveChoice, applyToDocument, resolve, toHex, parseColour, isDark, tokenNames,
+  loadThemes, effectsOf, loadChoice, saveChoice, applyToDocument, resolve, toHex, parseColour, isDark, tokenNames,
 } from '../src/classic-look.js';
 
 const spec = (name) => readFileSync(new URL('../../spec/' + name, import.meta.url), 'utf8');
@@ -100,4 +100,15 @@ test('ids from earlier versions still work', () => {
   assert.equal(find('aero', true).id, 'glass');
   assert.equal(find('classic').id, 'bevel');
   assert.ok(contains('aero'));
+});
+
+test('effects: style defaults, theme overrides, and bad values change nothing', () => {
+  assert.equal(effectsOf(find('glass')).windowSheen, 0.22);
+  assert.equal(effectsOf(find('bevel')).gloss, 0);
+  loadThemes(spec('examples/plum.json'));
+  assert.equal(effectsOf(find('plum')).gloss, 0.55);
+  assert.equal(effectsOf(find('plum', true)).radius, 3);
+  assert.throws(() => loadThemes('{"themes":[{"id":"x","effects":{"shiny":1}}]}'), /unknown effect/);
+  assert.throws(() => loadThemes('{"themes":[{"id":"x","effects":{"gloss":2}}]}'), /0 to 1/);
+  assert.ok(!contains('x'));
 });

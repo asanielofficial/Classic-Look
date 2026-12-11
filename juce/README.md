@@ -156,3 +156,16 @@ ctest --test-dir build
 ```
 
 MIT. See the [LICENSE](../LICENSE).
+
+## Effects: gradients and overlays
+
+Each style has default gloss, highlight, glow and sheen strengths, and a theme file can override them:
+
+```json
+{ "themes": [ { "id": "plum", "base": "glass", "effects": { "gloss": 0.55, "windowSheen": 0.3 } } ] }
+```
+
+`classic::effectsOf (palette)` returns the values in use. Window bodies you paint yourself can pick up the
+gradient and reflection with `classic::paintWindowOverlay (g, bounds)` after filling with `classic::pal().face`;
+`classic::paintCaption (g, bounds, palette, active)` draws a caption bar. See `spec/THEMING.md`, section 4, for
+every effect.

@@ -216,6 +216,27 @@ export function makePalette(theme, dark = false, colour = 'default') {
   return choice ? withColour(base, choice.colour) : base;
 }
 
+// ---- Effects: the gradients and overlays that give each style its look ------------------------------------
+/** Names of the effect parameters. radius and titleRadius are pixels; the others are strengths from 0 to 1
+ *  (glow is the hover ring's opacity). */
+export const effectNames = Object.keys(builtIn.effects.bevel);
+
+/** The effects of a palette: its style's defaults with any values the theme sets itself. */
+export const effectsOf = (p) => ({ ...builtIn.effects[p.style] ?? builtIn.effects.bevel, ...p.effects });
+
+function readEffects(object, where) {
+  if (object === undefined) return undefined;
+  if (object === null || typeof object !== 'object' || Array.isArray(object)) throw new Error(`${where}.effects must be an object`);
+  const result = {};
+  for (const [key, value] of Object.entries(object)) {
+    if (!effectNames.includes(key)) throw new Error(`${where}: unknown effect "${key}"`);
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > (key.endsWith('adius') ? 32 : 1))
+      throw new Error(`${where}.effects.${key}: ${key.endsWith('adius') ? 'a number from 0 to 32' : 'a number from 0 to 1'}`);
+    result[key] = value;
+  }
+  return result;
+}
+
 // ---- Theme files (same format as spec/themes.json) -----------------------------------------------------
 const STYLES = ['bevel', 'gel', 'glass'];
 const STYLE_ALIASES = { classic: 'bevel', luna: 'gel', aero: 'glass' };
@@ -278,6 +299,7 @@ export function loadThemes(source) {
       if (!STYLES.includes(wanted)) throw new Error(`${id}: style must be bevel, gel or glass`);
       style = wanted;
     }
+    const effects = readEffects(entry.effects, id);
     const pair = {};
     for (const mode of ['light', 'dark']) {
       let palette = { ...start[mode], id, name, style };
@@ -289,6 +311,7 @@ export function loadThemes(source) {
         palette = withAccent(palette, colour);
       }
       readColours(colours, palette, `${id}.${mode}`);
+      if (effects) palette = { ...palette, effects: { ...palette.effects, ...effects } };
       pair[mode] = palette;
     }
     loaded.push(pair);
@@ -331,5 +354,10 @@ export function applyToDocument(choice, root = globalThis.document?.documentElem
   root.setAttribute('data-style', p.style);
   root.setAttribute('data-mode', isDark(p) ? 'dark' : 'light');
   root.setAttribute('data-colour', choice.colour);
+  const dim = isDark(p) ? 0.5 : 1; // highlights are quieter on dark faces
+  for (const [key, value] of Object.entries(effectsOf(p))) {
+    const strength = key.endsWith('adius') ? value + 'px' : String(+(value * (key === 'windowGradient' ? 1 : dim)).toFixed(3));
+    root.style.setProperty('--fx-' + kebab(key), strength);
+  }
   return p;
 }

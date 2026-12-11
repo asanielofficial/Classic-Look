@@ -37,3 +37,11 @@ Colours are `{ r, g, b, a }` objects. Unset optional colours are `null`; `resolv
 ```sh
 npm test
 ```
+
+## Effects
+
+`applyToDocument` sets `--fx-radius`, `--fx-gloss`, `--fx-glow` and the other effect properties for the current
+theme, and the stylesheet uses them for button gloss, hover glow, caption reflections and window sheen. Add the
+class `classic-sheen` to any container for the window gradient and reflection on its own background colour. A theme
+file's `effects` object overrides any of them; `effectsOf(palette)` returns the values in use. See
+`spec/THEMING.md`, section 4.
