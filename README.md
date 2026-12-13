@@ -16,6 +16,10 @@ The web library's demo page: Bevel, Gel and Glass in light and dark, each with t
 
 ![Web demo in all three themes, light and dark, with Default and Teal colors](docs/images/web-demo.png)
 
+Selection, menus, tabs, checked controls and backgrounds in each style, light and dark (JUCE module):
+
+![Selection, menus, tabs and backgrounds in the JUCE module](docs/images/selection-and-backgrounds.png)
+
 A custom theme ([`spec/examples/plum.json`](spec/examples/plum.json)) loaded from a JSON file, in light and dark:
 
 ![Custom Plum theme in light and dark](docs/images/custom-theme-plum.png)
@@ -70,7 +74,7 @@ python3 tools/generate.py
 Users and apps can also add themes and colours at run time without editing source: JUCE and the web library load files in the
 `themes.json` format ([`spec/examples/plum.json`](spec/examples/plum.json)); the other frameworks add them in code.
 
-The `effects` (gloss, highlights, glow, reflections, window gradient) are drawn by the JUCE module and the web stylesheet. The
+The `effects` (gloss, highlights, glow, reflections, window gradient) and the selection and background looks are drawn by the JUCE module and the web stylesheet. The
 Qt, Dear ImGui, egui and .NET ports take the colours only for now; their draw helpers are still to come.
 
 ## Adding a framework

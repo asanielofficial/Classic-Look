@@ -169,3 +169,11 @@ Each style has default gloss, highlight, glow and sheen strengths, and a theme f
 gradient and reflection with `classic::paintWindowOverlay (g, bounds)` after filling with `classic::pal().face`;
 `classic::paintCaption (g, bounds, palette, active)` draws a caption bar. See `spec/THEMING.md`, section 4, for
 every effect.
+
+## Selections and backgrounds
+
+`classic::paintSelection (g, area, palette, active)` draws the selected-row look for the current style (flat, gel
+gradient, or glass two-tone), muted when `active` is false. The module uses it for menu items, menu-bar items and
+tabs; call it from your own list-box row and table painters, with `classic::selectionTextColour (active)` for the
+text. `classic::paintFieldBackground (g, area)` draws the sunken background used by text fields, combo boxes and menus;
+use it for your own lists and panels. Window bodies get the face gradient through `fillResizableWindowBackground`.

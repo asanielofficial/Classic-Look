@@ -45,3 +45,9 @@ theme, and the stylesheet uses them for button gloss, hover glow, caption reflec
 class `classic-sheen` to any container for the window gradient and reflection on its own background colour. A theme
 file's `effects` object overrides any of them; `effectsOf(palette)` returns the values in use. See
 `spec/THEMING.md`, section 4.
+
+## Selections and backgrounds
+
+`aria-selected="true"` rows in `.classic-list`, hovered `.classic-menu` items and the selected `.classic-tabs` tab get
+the style's selection look. A list that does not have focus shows a muted selection, so give lists `tabindex="0"`.
+Lists, text fields and menus have a shaded top edge in gel and glass (stronger in dark mode, set by `--field-shade`).

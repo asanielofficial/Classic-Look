@@ -166,6 +166,34 @@ rest are strengths from 0 to 1. Highlights and sheens are halved on dark palette
 Draw order for a window: face colour, `windowGradient`, `windowSheen`, then the content. For a button: base gradient,
 `gloss`, `innerHighlight`, outline, `glow`. A press removes the highlight and cuts `gloss` to 30%.
 
+### Selection and backgrounds
+
+Selection highlights use the `selection` colour in every style; the style decides the shape.
+
+| Style | Selected row, menu item or bar | Radius |
+| --- | --- | --- |
+| bevel | Flat fill | none |
+| gel | Vertical gradient from `brighter(selection, 0.18)` to `darker(selection, 0.12)`, a 1 px outline of `darker(selection, 0.4)`, and a light line along the top (`innerHighlight` × 0.6) | `radius` |
+| glass | Vertical gradient from `brighter(selection, 0.1)` to `darker(selection, 0.15)`, a white overlay on the upper half (`gloss` × 0.6), a 1 px white rim just inside (`innerHighlight` × 0.45), and a 1 px outline of `darker(selection, 0.4)` | `radius` |
+
+Draw the highlight 0.5 px inside its row so neighbouring rows keep their outlines. Text over it is `selectionText`.
+
+**Inactive selection.** A list or window that does not have focus shows its selection muted: `selection` with its
+saturation cut to 30% and mixed 55% toward `face` (CSS: `selection` mixed 28% into `face`), drawn in every style
+with `text` as the text colour. In gel and glass it keeps the gradient and a lighter outline (`darker(…, 0.25)`).
+
+**Tabs.** Bevel tabs are flat with a bevelled edge. In gel and glass the tab has rounded top corners (`radius`); the
+front tab is `face` lightened toward the top by `windowGradient` × 6 and carries a 4 px selection bar along its top
+edge, the other tabs shade from `light` down 5%, and a hovered tab gets the bar in the inactive colour.
+
+**Checked state.** Gel and glass tick marks use `darker(selection, 0.3)` and the radio dot is a selection gradient
+from `brighter(selection, 0.25)` to `darker(selection, 0.3)`. Bevel keeps `text`.
+
+**Backgrounds of lists, fields, combo boxes and menus.** The `window` colour, plus in gel and glass a 6 px shadow
+just inside the top edge, black at 8% on light palettes and 30% on dark ones, so the control reads as sunken.
+Menus also get a `border` outline and a soft drop shadow in the web version. The window body background is the
+`face` colour with the `windowGradient` and `windowSheen` overlays (see Effects).
+
 ## 5. Settings and menus
 
 - Save `theme` (string id), `darkMode` (boolean) and `colour` (string id). Load and apply them before the first window appears.
