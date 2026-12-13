@@ -21,3 +21,10 @@ cd dotnet && dotnet run --project ClassicLook.Tests
 ```
 
 If `dotnet` cannot reach nuget.org (a restricted network), add `-p:RestoreSources=<empty folder>`; the projects have no packages.
+
+## Effects and selection looks
+
+`Look.EffectsOf (palette)` returns the gradient and overlay strengths in use (a palette's own `Fx` values, else its
+style's defaults), `Look.Selection (palette, active)` returns the colours and strengths of the selection look
+(top, bottom, outline, rim and gloss alpha, radius) for your own drawing code, and `Look.FieldShade (palette)` the
+shadow strength for sunken fields. The numbers match the JUCE module exactly; see `spec/THEMING.md`.

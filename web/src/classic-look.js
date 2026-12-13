@@ -96,6 +96,16 @@ const brighter = (c, amount) => {
   const ch = (v) => Math.trunc(f(255 - f(amount * (255 - v))));
   return { r: ch(c.r), g: ch(c.g), b: ch(c.b), a: c.a };
 };
+const darker = (c, amount) => {
+  amount = f(1 / f(1 + amount));
+  const ch = (v) => Math.trunc(f(amount * v));
+  return { r: ch(c.r), g: ch(c.g), b: ch(c.b), a: c.a };
+};
+/** a + (b - a) * t per channel in single precision, rounded; every port uses the same arithmetic. */
+const mixColours = (a, b, t) => {
+  const ch = (x, y) => Math.round(f(x + f(f(y - x) * t)));
+  return { r: ch(a.r, b.r), g: ch(a.g, b.g), b: ch(a.b, b.b), a: ch(a.a, b.a) };
+};
 const orElse = (c, fallback) => c ?? fallback;
 
 // ---- Palettes ---------------------------------------------------------------------------------------
@@ -237,6 +247,23 @@ function readEffects(object, where) {
   return result;
 }
 
+/** What a selection looks like, as plain colours and numbers: fill top and bottom, outline, and the strengths of the
+ *  white rim and gloss. `active: false` is a list without focus. */
+export function selectionLook(p, active = true) {
+  const fx = effectsOf(p);
+  const sat = (c) => { const h = toHSB(c); return fromHSB(h.hue, Math.min(1, f(h.saturation * f(0.3))), h.brightness, c.a); };
+  const base = active ? p.selection : mixColours(sat(p.selection), p.face, fx.inactiveSelection);
+  const dim = isDark(p) ? 0.5 : 1;
+  return {
+    top: fx.selectionLift > 0 ? brighter(base, fx.selectionLift) : base,
+    bottom: fx.selectionSink > 0 ? darker(base, fx.selectionSink) : base,
+    outline: darker(base, f(fx.selectionOutline * (active ? 1 : 0.625))),
+    hasOutline: fx.selectionOutline > 0,
+    rimAlpha: f(fx.selectionRim * dim),
+    glossAlpha: f(fx.selectionGloss * dim),
+  };
+}
+
 // ---- Theme files (same format as spec/themes.json) -----------------------------------------------------
 const STYLES = ['bevel', 'gel', 'glass'];
 const STYLE_ALIASES = { classic: 'bevel', luna: 'gel', aero: 'glass' };
@@ -355,9 +382,21 @@ export function applyToDocument(choice, root = globalThis.document?.documentElem
   root.setAttribute('data-mode', isDark(p) ? 'dark' : 'light');
   root.setAttribute('data-colour', choice.colour);
   const dim = isDark(p) ? 0.5 : 1; // highlights are quieter on dark faces
+  const steady = (key) => key === 'windowGradient' || key === 'fieldShade' || key === 'inactiveSelection' || key.startsWith('selection');
   for (const [key, value] of Object.entries(effectsOf(p))) {
-    const strength = key.endsWith('adius') ? value + 'px' : String(+(value * (key === 'windowGradient' ? 1 : dim)).toFixed(3));
+    const strength = key.endsWith('adius') ? value + 'px' : String(+(value * (steady(key) ? 1 : dim)).toFixed(3));
     root.style.setProperty('--fx-' + kebab(key), strength);
   }
+  // Selection colours and field shading, worked out in JS so every framework gets the same numbers
+  for (const [suffix, active] of [['', true], ['-inactive', false]]) {
+    const look = selectionLook(p, active);
+    root.style.setProperty('--sel-top' + suffix, toHex(look.top));
+    root.style.setProperty('--sel-bottom' + suffix, toHex(look.bottom));
+    root.style.setProperty('--sel-outline' + suffix, look.hasOutline ? toHex(look.outline) : 'transparent');
+    if (!active) continue;
+    root.style.setProperty('--sel-rim', String(+look.rimAlpha.toFixed(3)));
+    root.style.setProperty('--sel-gloss', String(+look.glossAlpha.toFixed(3)));
+  }
+  root.style.setProperty('--field-shade', String(+Math.min(1, effectsOf(p).fieldShade * (isDark(p) ? 3.75 : 1)).toFixed(3)));
   return p;
 }

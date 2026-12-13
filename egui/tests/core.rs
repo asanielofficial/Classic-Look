@@ -43,3 +43,35 @@ fn registry_and_choices() {
 
     assert_eq!(ThemeChoice::default(), ThemeChoice { theme: "bevel".into(), dark_mode: false, colour: "default".into() });
 }
+
+#[test]
+fn effects_and_selection_looks_match_the_juce_values() {
+    let registry = Registry::new();
+    assert_eq!(golden::GOLDEN_SELECTION.len(), 42);
+    let near = |a: f32, b: f64| (a as f64 - b).abs() < 1e-6;
+    let rgb = |c: Colour| c.to_argb() & 0xffffff;
+    for (theme, dark, colour, effects, active, inactive) in golden::GOLDEN_SELECTION {
+        let label = format!("{theme} {dark} {colour}");
+        let p = registry.make_palette(theme, *dark, colour);
+        let fx = effects_of(&p).to_array();
+        for i in 0..EFFECT_COUNT { assert!(near(fx[i], effects[i]), "{label} {}", EFFECT_NAMES[i]); }
+        for (is_active, want) in [(true, active), (false, inactive)] {
+            let look = selection_look(&p, is_active);
+            assert_eq!((rgb(look.top), rgb(look.bottom), rgb(look.outline)), (want.0, want.1, want.2), "{label} active={is_active}");
+            assert!(near(look.rim_alpha, want.3) && near(look.gloss_alpha, want.4), "{label} alphas");
+        }
+    }
+}
+
+#[test]
+fn effects_can_be_set_per_theme() {
+    let registry = Registry::new();
+    let mut p = registry.make_palette("glass", false, "default");
+    assert!(selection_look(&p, true).has_gradient && selection_look(&p, true).has_outline);
+    p.fx.selection_lift = 0.0; p.fx.selection_sink = 0.0; p.fx.selection_outline = 0.0; p.fx.selection_gloss = 0.0;
+    let look = selection_look(&p, true);
+    assert!(!look.has_gradient && !look.has_outline && look.gloss_alpha == 0.0 && look.top == look.bottom);
+    assert_eq!(effects_of(&p).radius, 3.0); // unset values keep the style's default
+    assert_eq!(field_shade(&registry.make_palette("bevel", false, "default")), 0.0);
+    assert!(field_shade(&registry.make_palette("gel", true, "default")) > field_shade(&registry.make_palette("gel", false, "default")));
+}

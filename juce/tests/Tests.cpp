@@ -210,6 +210,15 @@ int main()
         juce::LookAndFeel::setDefaultLookAndFeel (nullptr);
     }
 
+    {
+        // Selection effects can be tuned from a theme file; a flat selection has no gradient or outline
+        CHECK (loadThemes (R"({"themes":[{"id":"flatsel","base":"glass","effects":{"selectionLift":0,"selectionSink":0,"selectionOutline":0,"selectionGloss":0,"selectionRim":0}}]})").wasOk());
+        const auto look = selectionLook (find ("flatsel", false));
+        CHECK (look.top == look.bottom && ! look.hasGradient && ! look.hasOutline);
+        CHECK (selectionLook (find ("glass", false)).hasGradient && selectionLook (find ("bevel", false)).top == find ("bevel", false).selection);
+        CHECK (selectionLook (find ("gel", false), false).top != selectionLook (find ("gel", false), true).top);
+    }
+
     std::cout << (failures == 0 ? "All tests passed\n" : "Tests failed\n");
     return failures == 0 ? 0 : 1;
 }

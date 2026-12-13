@@ -29,6 +29,25 @@ int main (int, char** argv)
                 entry->setProperty ("colour", c.id);
                 entry->setProperty ("style", p.style == Style::bevel ? "bevel" : p.style == Style::gel ? "gel" : "glass");
                 entry->setProperty ("tokens", juce::var (tokens));
+
+                // The resolved effects, and the selection look every port must reproduce.
+                auto* effects = new juce::DynamicObject();
+                auto resolved = effectsOf (p);
+                forEachEffect (resolved, [&] (const char* name, float value) { effects->setProperty (name, (double) value); });
+                entry->setProperty ("effects", juce::var (effects));
+                auto* selection = new juce::DynamicObject();
+                for (bool active : { true, false })
+                {
+                    const auto look = selectionLook (p, active);
+                    auto* one = new juce::DynamicObject();
+                    one->setProperty ("top", hex (look.top));
+                    one->setProperty ("bottom", hex (look.bottom));
+                    one->setProperty ("outline", hex (look.outline));
+                    one->setProperty ("rimAlpha", (double) look.rimAlpha);
+                    one->setProperty ("glossAlpha", (double) look.glossAlpha);
+                    selection->setProperty (active ? "active" : "inactive", juce::var (one));
+                }
+                entry->setProperty ("selection", juce::var (selection));
                 list.add (juce::var (entry));
             }
 

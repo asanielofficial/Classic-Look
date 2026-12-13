@@ -53,7 +53,18 @@ struct Palette
     // Optional. Left unset, each follows the style and whether the palette is dark.
     Colour buttonOutline, hoverTop, hoverBottom, closeButton, titleButton, titleGlyph,
            tooltip, tooltipText, tooltipOutline;
+    // Optional: the gradients and overlays. A negative value means "use the style's default" (see effectsOf).
+    struct Effects
+    {
+        float radius = -1, titleRadius = -1, gloss = -1, innerHighlight = -1, glow = -1, titleSheen = -1, windowSheen = -1,
+              windowGradient = -1, selectionLift = -1, selectionSink = -1, selectionOutline = -1, selectionRim = -1,
+              selectionGloss = -1, inactiveSelection = -1, fieldShade = -1;
+        // The 15 values in the order of effectNames
+        float* at (int i) { return &radius + i; }
+        const float* at (int i) const { return &radius + i; }
+    } fx;
 };
+using Effects = Palette::Effects;
 
 // Calls f (name, colour) for every colour, in the order of the theme files.
 template <typename P, typename F>
@@ -179,6 +190,12 @@ inline Colour mix (Colour a, Colour b, float t)
     return { channel (a.r, b.r), channel (a.g, b.g), channel (a.b, b.b), channel (a.a, b.a) };
 }
 
+inline Colour darker (Colour c, float amount)
+{
+    amount = 1.0f / (1.0f + amount);
+    return { (std::uint8_t) (amount * c.r), (std::uint8_t) (amount * c.g), (std::uint8_t) (amount * c.b), c.a };
+}
+
 inline Colour orElse (Colour c, Colour fallback) { return c.isSet() ? c : fallback; }
 
 // Recolours the highlights: selection, its text (black or white, whichever reads better) and wave.
@@ -244,6 +261,57 @@ inline Palette withColour (const Palette& original, Colour colour)
     }
     return p;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Effects: the gradients and overlays that give each style its look. A theme's own values win; the rest come from its style.
+static_assert (sizeof (Effects) == sizeof (float) * effectCount, "Effects must have one float per effect name");
+
+inline Effects effectsOf (const Palette& p)
+{
+    Effects result;
+    for (int i = 0; i < effectCount; ++i)
+    {
+        const float own = *p.fx.at (i);
+        *result.at (i) = own >= 0.0f ? own : builtinEffects[(int) p.style][i];
+    }
+    return result;
+}
+
+// What a selection looks like, as plain colours and numbers any toolkit can draw (see "Selection" in spec/THEMING.md):
+// the fill gradient, the outline, and the strengths of the white rim and gloss. active = false is a list without focus.
+struct SelectionLook
+{
+    Colour top, bottom, outline;
+    float rimAlpha = 0, glossAlpha = 0, radius = 0;
+    bool hasOutline = false, hasGradient = false;
+};
+
+inline Colour inactiveSelection (const Palette& p)
+{
+    const auto hsb = detail::toHSB (p.selection);
+    const auto muted = detail::fromHSB (hsb.hue, std::min (1.0f, hsb.saturation * 0.3f), hsb.brightness, p.selection.a);
+    return mix (muted, p.face, effectsOf (p).inactiveSelection);
+}
+
+inline SelectionLook selectionLook (const Palette& p, bool active = true)
+{
+    const auto fx = effectsOf (p);
+    const auto base = active ? p.selection : inactiveSelection (p);
+    const float dim = isDark (p) ? 0.5f : 1.0f;
+    SelectionLook look;
+    look.top = fx.selectionLift > 0.0f ? brighter (base, fx.selectionLift) : base;
+    look.bottom = fx.selectionSink > 0.0f ? darker (base, fx.selectionSink) : base;
+    look.hasGradient = fx.selectionLift > 0.0f || fx.selectionSink > 0.0f;
+    look.hasOutline = fx.selectionOutline > 0.0f;
+    look.outline = darker (base, fx.selectionOutline * (active ? 1.0f : 0.625f));
+    look.rimAlpha = fx.selectionRim * dim;
+    look.glossAlpha = fx.selectionGloss * dim;
+    look.radius = fx.radius;
+    return look;
+}
+
+// The strength of the shadow just inside the top edge of fields and lists (0 to 1); stronger on dark palettes.
+inline float fieldShade (const Palette& p) { return std::min (1.0f, effectsOf (p).fieldShade * (isDark (p) ? 3.75f : 1.0f)); }
 
 // ---------------------------------------------------------------------------------------------
 // The built-in themes and colours, which can be added to.

@@ -38,3 +38,22 @@ fn menu_draws_in_a_frame() {
     }
     assert!(!changed && choice == ThemeChoice::default());
 }
+
+#[test]
+fn selection_and_field_backgrounds_paint() {
+    let registry = Registry::new();
+    let ctx = egui::Context::default();
+    for theme in ["bevel", "gel", "glass"] {
+        for dark in [false, true] {
+            let p = registry.make_palette(theme, dark, "default");
+            let mut output = ctx.run_ui(egui::RawInput::default(), |ui| {
+                let painter = ui.painter().clone();
+                let rect = egui::Rect::from_min_size(egui::pos2(10.0, 10.0), egui::vec2(120.0, 18.0));
+                paint_field_background(&painter, rect.expand(4.0), &p);
+                paint_selection(&painter, rect, &p, true);
+                paint_selection(&painter, rect.translate(egui::vec2(0.0, 24.0)), &p, false);
+            });
+            output.textures_delta.clear(); // there is no renderer to upload them
+        }
+    }
+}

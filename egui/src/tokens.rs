@@ -23,3 +23,12 @@ pub const COLOURS: &[BuiltinColour] = &[
     BuiltinColour { id: "orange", name: "Orange", value: 0xb35c00 },
     BuiltinColour { id: "graphite", name: "Graphite", value: 0x5f6368 },
 ];
+
+pub const EFFECT_COUNT: usize = 15;
+pub const EFFECT_NAMES: [&str; EFFECT_COUNT] = ["radius", "titleRadius", "gloss", "innerHighlight", "glow", "titleSheen", "windowSheen", "windowGradient", "selectionLift", "selectionSink", "selectionOutline", "selectionRim", "selectionGloss", "inactiveSelection", "fieldShade"];
+/// Defaults per style, in the order of EFFECT_NAMES: bevel, gel, glass.
+pub const BUILTIN_EFFECTS: [[f32; EFFECT_COUNT]; 3] = [
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55, 0.0],
+    [3.0, 7.0, 0.28, 0.55, 0.6, 0.18, 0.0, 0.03, 0.18, 0.12, 0.4, 0.33, 0.0, 0.55, 0.08],
+    [3.0, 6.0, 0.45, 0.7, 0.8, 0.4, 0.22, 0.06, 0.1, 0.15, 0.4, 0.32, 0.27, 0.55, 0.08],
+];

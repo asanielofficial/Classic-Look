@@ -28,3 +28,10 @@ Works with ImGui before and after 1.90.9 (the tab colour rename).
 ```sh
 cd imgui && cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure   # fetches ImGui; or -DIMGUI_DIR=<checkout>
 ```
+
+## Selections and backgrounds
+
+`classic::paintSelection (drawList, min, max, palette, active)` draws the style's selection look and
+`classic::paintFieldBackground (drawList, min, max, palette)` the sunken list and field background.
+`classic::Selectable (label, selected, flags, size)` is `ImGui::Selectable` drawn with the selection look, muted when
+the window does not have focus; it uses the choice last passed to `classic::apply`.

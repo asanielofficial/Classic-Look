@@ -19,6 +19,16 @@ internal static class Tokens
             new uint[] { 0x2d2f33, 0x1b1d20, 0xe6e9ee, 0x3a3d42, 0x141517, 0x7a808a, 0x50545b, 0x4d525a, 0x2f7fd1, 0xffffff, 0x45596e, 0x232f3d, 0xffffff, 0x62b0f5, 0x4a4e55, 0x33363c, 0x4f9fd6 }),
     };
 
+    /// <summary>Effect names, in the order of the values below.</summary>
+    public static readonly string[] EffectNames = { "radius", "titleRadius", "gloss", "innerHighlight", "glow", "titleSheen", "windowSheen", "windowGradient", "selectionLift", "selectionSink", "selectionOutline", "selectionRim", "selectionGloss", "inactiveSelection", "fieldShade" };
+    /// <summary>Default effects per style (bevel, gel, glass), in the order of EffectNames.</summary>
+    public static readonly float[][] Effects =
+    {
+        new[] { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.55f, 0.0f },
+        new[] { 3.0f, 7.0f, 0.28f, 0.55f, 0.6f, 0.18f, 0.0f, 0.03f, 0.18f, 0.12f, 0.4f, 0.33f, 0.0f, 0.55f, 0.08f },
+        new[] { 3.0f, 6.0f, 0.45f, 0.7f, 0.8f, 0.4f, 0.22f, 0.06f, 0.1f, 0.15f, 0.4f, 0.32f, 0.27f, 0.55f, 0.08f },
+    };
+
     public static readonly BuiltinColour[] Colours =
     {
         new("teal", "Teal", 0x0f7c80),

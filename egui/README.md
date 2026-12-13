@@ -23,3 +23,9 @@ and `contrast_ratio` are free functions. Theme files are not loaded in Rust yet.
 ```sh
 cd egui && cargo test --features egui
 ```
+
+## Selections and backgrounds
+
+`selection_look (&palette, active)` returns the selection colours and strengths and `effects_of (&palette)` the
+gradient and overlay strengths. With the `egui` feature, `paint_selection (painter, rect, &palette, active)` draws the
+selection look and `paint_field_background (painter, rect, &palette)` the sunken field background.

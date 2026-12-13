@@ -5,7 +5,7 @@ mod tokens;
 #[cfg(feature = "egui")]
 pub mod egui_adapter;
 
-pub use tokens::{BuiltinColour, BuiltinTheme};
+pub use tokens::{BuiltinColour, BuiltinTheme, EFFECT_COUNT, EFFECT_NAMES};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Style { Bevel, Gel, Glass }
@@ -47,6 +47,46 @@ impl Colour {
     }
 }
 
+/// The gradients and overlays that give a style its look. A negative value means "use the style's default", so a theme
+/// can change one effect and keep the rest. Strengths run from 0 to 1; radii are in pixels. The 15 values are in the
+/// order of `EFFECT_NAMES`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Effects {
+    pub radius: f32, pub title_radius: f32, pub gloss: f32, pub inner_highlight: f32, pub glow: f32, pub title_sheen: f32,
+    pub window_sheen: f32, pub window_gradient: f32,
+    /// How much lighter the top of a selection is than its colour.
+    pub selection_lift: f32,
+    /// How much darker the bottom is.
+    pub selection_sink: f32,
+    /// How much darker than the selection its outline is (0: no outline).
+    pub selection_outline: f32,
+    /// White along the top (gel) or just inside the edge (glass).
+    pub selection_rim: f32,
+    /// White over the upper half.
+    pub selection_gloss: f32,
+    /// How far a selection without focus is mixed toward the face colour.
+    pub inactive_selection: f32,
+    /// Shadow inside the top edge of fields and lists (stronger on dark palettes).
+    pub field_shade: f32,
+}
+
+impl Default for Effects { fn default() -> Self { Self::from_array([-1.0; EFFECT_COUNT]) } }
+
+impl Effects {
+    /// From the 15 values, in the order of `EFFECT_NAMES`.
+    pub const fn from_array(v: [f32; EFFECT_COUNT]) -> Self {
+        Self { radius: v[0], title_radius: v[1], gloss: v[2], inner_highlight: v[3], glow: v[4], title_sheen: v[5], window_sheen: v[6],
+               window_gradient: v[7], selection_lift: v[8], selection_sink: v[9], selection_outline: v[10], selection_rim: v[11],
+               selection_gloss: v[12], inactive_selection: v[13], field_shade: v[14] }
+    }
+    /// The 15 values, in the order of `EFFECT_NAMES`.
+    pub const fn to_array(&self) -> [f32; EFFECT_COUNT] {
+        [self.radius, self.title_radius, self.gloss, self.inner_highlight, self.glow, self.title_sheen, self.window_sheen,
+         self.window_gradient, self.selection_lift, self.selection_sink, self.selection_outline, self.selection_rim,
+         self.selection_gloss, self.inactive_selection, self.field_shade]
+    }
+}
+
 macro_rules! palette {
     ($(($field:ident, $name:literal)),* $(,)?) => {
         /// One theme in one mode: 17 required colours and 9 optional ones (unset colours follow the style).
@@ -56,6 +96,8 @@ macro_rules! palette {
             pub name: String,
             pub style: Style,
             $(pub $field: Colour,)*
+            /// Optional: the gradients and overlays. Negative values mean "use the style's default" (see `effects_of`).
+            pub fx: Effects,
         }
         impl Palette {
             /// Token names as used in theme files, in order.
@@ -63,7 +105,7 @@ macro_rules! palette {
             /// Every colour with its token name.
             pub fn colours(&self) -> Vec<(&'static str, Colour)> { vec![$(($name, self.$field)),*] }
             fn blank(id: &str, name: &str, style: Style) -> Self {
-                Self { id: id.into(), name: name.into(), style, $($field: Colour::default()),* }
+                Self { id: id.into(), name: name.into(), style, $($field: Colour::default()),*, fx: Effects::default() }
             }
         }
     };
@@ -148,6 +190,12 @@ mod maths {
         (0.241 * (r * r) + 0.691 * (g * g) + 0.068 * (b * b)).sqrt()
     }
 
+    pub fn darker(c: Colour, amount: f32) -> Colour {
+        let amount = 1.0 / (1.0 + amount);
+        let ch = |v: u8| (amount * v as f32) as u8;
+        Colour::new(ch(c.r), ch(c.g), ch(c.b), c.a)
+    }
+
     pub fn brighter(c: Colour, amount: f32) -> Colour {
         let amount = 1.0 / (1.0 + amount);
         let ch = |v: u8| (255.0 - (amount * (255 - v as i32) as f32)) as u8;
@@ -175,6 +223,61 @@ pub fn contrast_ratio(a: Colour, b: Colour) -> f32 { maths::contrast_ratio(a, b)
 
 /// True if the palette's face colour is dark.
 pub fn is_dark(p: &Palette) -> bool { maths::perceived_brightness(p.face) < 0.5 }
+
+/// a + (b - a) * t per channel in single precision, rounded to the nearest whole number (halves away from zero).
+/// t = 0 gives `a`, t = 1 gives `b`.
+pub fn mix_colours(a: Colour, b: Colour, t: f32) -> Colour { a.mix(b, t) }
+
+/// A colour darker by `amount`: each channel divided by 1 + amount, truncated.
+pub fn darker(c: Colour, amount: f32) -> Colour { maths::darker(c, amount) }
+
+/// A colour lighter by `amount`: 255 - (255 - c) / (1 + amount) per channel.
+pub fn brighter(c: Colour, amount: f32) -> Colour { maths::brighter(c, amount) }
+
+/// The effects a palette uses: its own where set (not negative), else its style's defaults.
+pub fn effects_of(p: &Palette) -> Effects {
+    let defaults = tokens::BUILTIN_EFFECTS[match p.style { Style::Bevel => 0, Style::Gel => 1, Style::Glass => 2 }];
+    let own = p.fx.to_array();
+    let mut result = defaults;
+    for i in 0..EFFECT_COUNT { if own[i] >= 0.0 { result[i] = own[i]; } }
+    Effects::from_array(result)
+}
+
+/// What a selection looks like, as plain colours and numbers any toolkit can draw: the fill gradient (top to bottom),
+/// the outline, and the strengths of the white rim and gloss. Same as the JUCE module's `selectionLook`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SelectionLook {
+    pub top: Colour, pub bottom: Colour, pub outline: Colour,
+    pub rim_alpha: f32, pub gloss_alpha: f32, pub radius: f32,
+    pub has_outline: bool, pub has_gradient: bool,
+}
+
+/// The colour of a selection in a list that does not have focus: muted, and mixed toward the face colour.
+pub fn inactive_selection(p: &Palette) -> Colour {
+    let (h, s, v) = maths::to_hsb(p.selection);
+    let muted = maths::from_hsb(h, (s * 0.3).min(1.0), v, p.selection.a);
+    mix_colours(muted, p.face, effects_of(p).inactive_selection)
+}
+
+/// The selection look for a palette. `active` is false for a list or window that does not have focus.
+pub fn selection_look(p: &Palette, active: bool) -> SelectionLook {
+    let fx = effects_of(p);
+    let base = if active { p.selection } else { inactive_selection(p) };
+    let dim = if is_dark(p) { 0.5 } else { 1.0 };
+    SelectionLook {
+        top: if fx.selection_lift > 0.0 { brighter(base, fx.selection_lift) } else { base },
+        bottom: if fx.selection_sink > 0.0 { darker(base, fx.selection_sink) } else { base },
+        outline: darker(base, fx.selection_outline * if active { 1.0 } else { 0.625 }),
+        rim_alpha: fx.selection_rim * dim,
+        gloss_alpha: fx.selection_gloss * dim,
+        radius: fx.radius,
+        has_outline: fx.selection_outline > 0.0,
+        has_gradient: fx.selection_lift > 0.0 || fx.selection_sink > 0.0,
+    }
+}
+
+/// The strength of the shadow just inside the top edge of fields and lists (0 to 1); stronger on dark palettes.
+pub fn field_shade(p: &Palette) -> f32 { (effects_of(p).field_shade * if is_dark(p) { 3.75 } else { 1.0 }).min(1.0) }
 
 fn or_else(c: Colour, fallback: Colour) -> Colour { if c.is_set() { c } else { fallback } }
 

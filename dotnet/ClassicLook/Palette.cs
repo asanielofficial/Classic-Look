@@ -13,6 +13,9 @@ public sealed class Palette
     public Style Style { get; set; }
     public Colour[] Values { get; private set; } = new Colour[26];
 
+    /// <summary>Own effect values in the order of <see cref="Tokens.EffectNames"/>; a negative value means "use the style's default". Read them with <see cref="Look.EffectsOf"/>.</summary>
+    public float[] Fx { get; private set; } = Enumerable.Repeat(-1.0f, Tokens.EffectNames.Length).ToArray();
+
     public Colour Face { get => Values[0]; set => Values[0] = value; }
     public Colour Window { get => Values[1]; set => Values[1] = value; }
     public Colour Text { get => Values[2]; set => Values[2] = value; }
@@ -48,5 +51,5 @@ public sealed class Palette
 
     public IEnumerable<(string Name, Colour Value)> Colours() { for (int i = 0; i < TokenNames.Length; ++i) yield return (TokenNames[i], Values[i]); }
 
-    public Palette Clone() { var p = (Palette) MemberwiseClone(); p.Values = (Colour[]) Values.Clone(); return p; }
+    public Palette Clone() { var p = (Palette) MemberwiseClone(); p.Values = (Colour[]) Values.Clone(); p.Fx = (float[]) Fx.Clone(); return p; }
 }

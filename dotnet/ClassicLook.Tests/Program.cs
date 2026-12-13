@@ -9,7 +9,7 @@ while (dir != null && !File.Exists(Path.Combine(dir.FullName, "spec", "golden.js
 if (dir == null) { Console.WriteLine("spec/golden.json not found"); return 2; }
 
 using var golden = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir.FullName, "spec", "golden.json")));
-int compared = 0, mismatched = 0, count = 0;
+int compared = 0, mismatched = 0, count = 0, effectsCompared = 0, effectsBad = 0, selectionCompared = 0, selectionBad = 0;
 foreach (var g in golden.RootElement.GetProperty("palettes").EnumerateArray())
 {
     count++;
@@ -23,8 +23,30 @@ foreach (var g in golden.RootElement.GetProperty("palettes").EnumerateArray())
         if (!got.TryGetValue(name, out var h) || h != hex) { mismatched++; Console.WriteLine($"{theme} {mode} {colour} {name}: expected {hex}, got {h}"); }
     }
     Check(got.Count == expected.Count, $"{theme} {mode} {colour} token count");
+
+    // Effects and selection looks
+    var fx = Look.EffectsOf(p);
+    foreach (var e in g.GetProperty("effects").EnumerateObject())
+    {
+        effectsCompared++;
+        if (Math.Abs(Look.Effect(p, e.Name)!.Value - (float) e.Value.GetDouble()) > 1e-6f) { effectsBad++; Console.WriteLine($"{theme} {mode} {colour} effect {e.Name}"); }
+    }
+    Check(g.GetProperty("effects").EnumerateObject().Count() == fx.Length, $"{theme} effect count");
+    foreach (var state in new[] { "active", "inactive" })
+    {
+        var look = Look.Selection(p, state == "active");
+        var want = g.GetProperty("selection").GetProperty(state);
+        bool ok = look.Top.ToHex() == want.GetProperty("top").GetString() && look.Bottom.ToHex() == want.GetProperty("bottom").GetString()
+                  && look.Outline.ToHex() == want.GetProperty("outline").GetString()
+                  && Math.Abs(look.RimAlpha - (float) want.GetProperty("rimAlpha").GetDouble()) < 1e-6f
+                  && Math.Abs(look.GlossAlpha - (float) want.GetProperty("glossAlpha").GetDouble()) < 1e-6f;
+        selectionCompared++;
+        if (!ok) { selectionBad++; Console.WriteLine($"{theme} {mode} {colour} selection {state}"); }
+    }
 }
 Check(count == 42 && mismatched == 0, $"golden: {count} palettes, {compared} colours, {mismatched} mismatched");
+Check(effectsBad == 0 && effectsCompared == 42 * 15, $"effects: {effectsCompared} values, {effectsBad} mismatched");
+Check(selectionBad == 0 && selectionCompared == 84, $"selection looks: {selectionCompared} compared, {selectionBad} mismatched");
 
 Check(Themes.All().Count == 3 && Themes.ColourChoices.Count == 7, "built-ins");
 Check(Themes.Find("nonsense", true).Id == "bevel", "unknown theme falls back");

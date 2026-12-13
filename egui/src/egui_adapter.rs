@@ -1,8 +1,9 @@
 //! egui adapter: applies a palette to an egui context, and draws a theme menu.
-//! egui draws flat shapes, so bevels and gradients are not reproduced. Colours, rounding and strokes follow the theme.
+//! egui draws flat shapes, so `visuals` reproduces colours, rounding and strokes only. For gradients, use `paint_selection`
+//! and `paint_field_background`, which draw the selection and field looks of the palette's style.
 
-use crate::{is_dark, Colour, Palette, Registry, Style, ThemeChoice};
-use egui::{Color32, Context, CornerRadius, Stroke, Ui, Visuals};
+use crate::{field_shade, is_dark, selection_look, Colour, Palette, Registry, Style, ThemeChoice};
+use egui::{Color32, Context, CornerRadius, Painter, Pos2, Rect, Stroke, StrokeKind, Ui, Visuals};
 
 pub fn to_color32(c: Colour) -> Color32 { Color32::from_rgba_unmultiplied(c.r, c.g, c.b, c.a) }
 
@@ -67,4 +68,69 @@ pub fn theme_menu(ui: &mut Ui, registry: &Registry, choice: &mut ThemeChoice) ->
     });
     if changed { apply(ui.ctx(), &registry.palette_for(choice)); }
     changed
+}
+
+fn white(alpha: f32) -> Color32 { Color32::from_rgba_unmultiplied(255, 255, 255, (alpha.clamp(0.0, 1.0) * 255.0).round() as u8) }
+
+/// Fills a rounded rectangle row by row, so a vertical gradient keeps its rounded corners. `colour_at` gets the
+/// position down the rectangle, from 0 at the top to 1 at the bottom, and `rows` limits the fill to the top part.
+fn fill_rows(painter: &Painter, rect: Rect, radius: f32, fraction: f32, colour_at: impl Fn(f32) -> Color32) {
+    let height = rect.height() * fraction;
+    let r = radius.min(rect.height() * 0.5).min(rect.width() * 0.5);
+    let count = height.ceil().max(1.0) as i32;
+    for i in 0..count {
+        let top = rect.top() + i as f32;
+        let bottom = (top + 1.0).min(rect.top() + height);
+        if bottom <= top { break; }
+        let middle = (top + bottom) * 0.5 - rect.top();
+        let from_edge = middle.min(rect.height() - middle); // distance to the nearest of the top and bottom edges
+        let inset = if r > 0.0 && from_edge < r { r - (r * r - (r - from_edge) * (r - from_edge)).max(0.0).sqrt() } else { 0.0 };
+        let t = (middle / rect.height()).clamp(0.0, 1.0);
+        painter.rect_filled(Rect::from_min_max(Pos2::new(rect.left() + inset, top), Pos2::new(rect.right() - inset, bottom)), 0.0, colour_at(t));
+    }
+}
+
+/// Paints a selection highlight over a row, menu item or similar, from `selection_look`: flat when the style has no
+/// gradient, otherwise a gradient with rounded corners and an outline; gel adds a light line along the top and glass
+/// a gloss over the upper half and a rim just inside the edge. `active` is false for a list without focus.
+pub fn paint_selection(painter: &Painter, rect: Rect, palette: &Palette, active: bool) {
+    let look = selection_look(palette, active);
+    if !look.has_gradient && !look.has_outline && look.gloss_alpha <= 0.0 && look.rim_alpha <= 0.0 {
+        painter.rect_filled(rect, 0.0, to_color32(look.top));
+        return;
+    }
+    let area = rect.shrink(0.5);
+    let (top, bottom) = (look.top, look.bottom);
+    fill_rows(painter, area, look.radius, 1.0, |t| to_color32(top.mix(bottom, t)));
+    if look.gloss_alpha > 0.0 {
+        fill_rows(painter, area, look.radius, 0.5, |_| white(look.gloss_alpha));
+    }
+    if look.rim_alpha > 0.0 {
+        if palette.style == Style::Glass {
+            let r = (look.radius - 1.0).max(0.0) as u8;
+            painter.rect_stroke(area.shrink(1.0), CornerRadius::same(r), Stroke::new(1.0, white(look.rim_alpha)), StrokeKind::Inside);
+        } else {
+            let y = area.top() + 1.5;
+            painter.line_segment([Pos2::new(area.left() + look.radius, y), Pos2::new(area.right() - look.radius, y)], Stroke::new(1.0, white(look.rim_alpha)));
+        }
+    }
+    if look.has_outline {
+        painter.rect_stroke(area, CornerRadius::same(look.radius.min(area.height() * 0.5) as u8), Stroke::new(1.0, to_color32(look.outline)), StrokeKind::Inside);
+    }
+}
+
+/// Paints the background of a list, text field, menu or similar: the window colour, with a shadow just inside the top
+/// edge in styles that have one (gel and glass), so it reads as sunken. The shadow is stronger on dark palettes.
+pub fn paint_field_background(painter: &Painter, rect: Rect, palette: &Palette) {
+    painter.rect_filled(rect, 0.0, to_color32(palette.window));
+    let shade = field_shade(palette);
+    if shade <= 0.0 { return; }
+    let depth = 6.0f32.min(rect.height());
+    let rows = depth.ceil() as i32;
+    for i in 0..rows {
+        let top = rect.top() + i as f32;
+        let alpha = shade * (1.0 - (i as f32 + 0.5) / depth).max(0.0);
+        painter.rect_filled(Rect::from_min_max(Pos2::new(rect.left(), top), Pos2::new(rect.right(), (top + 1.0).min(rect.bottom()))), 0.0,
+                            Color32::from_rgba_unmultiplied(0, 0, 0, (alpha.clamp(0.0, 1.0) * 255.0).round() as u8));
+    }
 }

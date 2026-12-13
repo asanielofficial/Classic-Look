@@ -10,7 +10,15 @@ enum class Style { bevel, gel, glass };
 struct Effects
 {
     float radius = -1.0f, titleRadius = -1.0f, gloss = -1.0f, innerHighlight = -1.0f,
-          glow = -1.0f, titleSheen = -1.0f, windowSheen = -1.0f, windowGradient = -1.0f;
+          glow = -1.0f, titleSheen = -1.0f, windowSheen = -1.0f, windowGradient = -1.0f,
+          selectionLift = -1.0f,    // how much lighter the top of a selection is than its colour
+          selectionSink = -1.0f,    // how much darker the bottom is
+          selectionOutline = -1.0f, // how much darker than the selection its outline is (0: no outline)
+          selectionRim = -1.0f,     // white along the top (gel) or just inside the edge (glass)
+          selectionGloss = -1.0f,   // white over the upper half
+          inactiveSelection = -1.0f,// how far a selection without focus is mixed toward the face colour
+          fieldShade = -1.0f;       // shadow inside the top edge of fields and lists (stronger on dark palettes)
+    static constexpr int count = 15;
 };
 
 template <typename EffectsType, typename F>
@@ -19,6 +27,9 @@ void forEachEffect (EffectsType& e, F&& f)
     f ("radius", e.radius);           f ("titleRadius", e.titleRadius); f ("gloss", e.gloss);
     f ("innerHighlight", e.innerHighlight); f ("glow", e.glow);         f ("titleSheen", e.titleSheen);
     f ("windowSheen", e.windowSheen); f ("windowGradient", e.windowGradient);
+    f ("selectionLift", e.selectionLift); f ("selectionSink", e.selectionSink); f ("selectionOutline", e.selectionOutline);
+    f ("selectionRim", e.selectionRim);   f ("selectionGloss", e.selectionGloss); f ("inactiveSelection", e.inactiveSelection);
+    f ("fieldShade", e.fieldShade);
 }
 
 struct Palette
@@ -67,11 +78,11 @@ inline Metrics& metrics() { static Metrics m; return m; }
 inline Effects effectsOf (const Palette& p)
 {
     static const Effects defaults[3] = {
-        { 0.0f, 0.0f, 0.0f,  0.0f,  0.0f, 0.0f,  0.0f,  0.0f  },   // bevel
-        { 3.0f, 7.0f, 0.28f, 0.55f, 0.6f, 0.18f, 0.0f,  0.03f },   // gel
-        { 3.0f, 6.0f, 0.45f, 0.7f,  0.8f, 0.4f,  0.22f, 0.06f } }; // glass
+        { 0.0f, 0.0f, 0.0f,  0.0f,  0.0f, 0.0f,  0.0f,  0.0f,  0.0f,  0.0f,  0.0f, 0.0f,  0.0f,  0.55f, 0.0f  },   // bevel
+        { 3.0f, 7.0f, 0.28f, 0.55f, 0.6f, 0.18f, 0.0f,  0.03f, 0.18f, 0.12f, 0.4f, 0.33f, 0.0f,  0.55f, 0.08f },   // gel
+        { 3.0f, 6.0f, 0.45f, 0.7f,  0.8f, 0.4f,  0.22f, 0.06f, 0.1f,  0.15f, 0.4f, 0.32f, 0.27f, 0.55f, 0.08f } }; // glass
     auto result = defaults[(int) p.style];
-    float* target[8]; int n = 0;
+    float* target[Effects::count]; int n = 0;
     forEachEffect (result, [&] (const char*, float& value) { target[n++] = &value; });
     auto own = p.fx;
     n = 0;
@@ -415,10 +426,44 @@ inline void paintWindowOverlay (juce::Graphics& g, juce::Rectangle<int> r, const
     }
 }
 
-// The colour of a selection in a list or menu that does not have focus: the selection colour, muted toward the face.
+// What a selection looks like, as plain numbers and colours any toolkit can draw. See "Selection" in spec/THEMING.md.
+struct SelectionLook
+{
+    juce::Colour top, bottom, outline; // fill gradient (top to bottom) and outline; both fills are the same colour when flat
+    float rimAlpha = 0.0f, glossAlpha = 0.0f; // white strength after the dark-palette reduction
+    float radius = 0.0f;
+    bool hasOutline = false, hasGradient = false;
+};
+
+// Per channel: a + (b - a) * t in single precision, rounded to the nearest whole number. The other frameworks use the
+// same arithmetic, so every port gets the same colour.
+inline juce::Colour mixColours (juce::Colour a, juce::Colour b, float t)
+{
+    auto channel = [t] (int x, int y) { return (juce::uint8) std::lround ((float) x + ((float) y - (float) x) * t); };
+    return juce::Colour (channel (a.getRed(), b.getRed()), channel (a.getGreen(), b.getGreen()),
+                         channel (a.getBlue(), b.getBlue()), channel (a.getAlpha(), b.getAlpha()));
+}
+
 inline juce::Colour inactiveSelection (const Palette& p = pal())
 {
-    return p.selection.withMultipliedSaturation (0.3f).interpolatedWith (p.face, 0.55f);
+    return mixColours (p.selection.withMultipliedSaturation (0.3f), p.face, effectsOf (p).inactiveSelection);
+}
+
+inline SelectionLook selectionLook (const Palette& p = pal(), bool active = true)
+{
+    const auto fx = effectsOf (p);
+    const auto base = active ? p.selection : inactiveSelection (p);
+    const float dim = isDark (p) ? 0.5f : 1.0f;
+    SelectionLook look;
+    look.top = fx.selectionLift > 0.0f ? base.brighter (fx.selectionLift) : base;
+    look.bottom = fx.selectionSink > 0.0f ? base.darker (fx.selectionSink) : base;
+    look.hasGradient = fx.selectionLift > 0.0f || fx.selectionSink > 0.0f;
+    look.hasOutline = fx.selectionOutline > 0.0f;
+    look.outline = base.darker (fx.selectionOutline * (active ? 1.0f : 0.625f));
+    look.rimAlpha = fx.selectionRim * dim;
+    look.glossAlpha = fx.selectionGloss * dim;
+    look.radius = fx.radius;
+    return look;
 }
 
 // The text colour to use over a selection.
@@ -427,37 +472,38 @@ inline juce::Colour selectionTextColour (bool active = true, const Palette& p = 
     return active ? p.selectionText : p.text;
 }
 
-// Paints a selection highlight over a row, menu item or similar. Bevel is a flat fill. Gel is a soft gradient with a
-// thin outline and a light edge along the top. Glass is a glossy two-tone with a rim. Pass active = false for a list
-// that does not have focus, which uses a muted colour in every style.
+// Paints a selection highlight over a row, menu item or similar, from selectionLook(): flat when the style has no
+// gradient, otherwise a gradient with an outline; gel adds a light line along the top and glass a gloss over the upper
+// half and a rim just inside the edge. Pass active = false for a list that does not have focus.
 inline void paintSelection (juce::Graphics& g, juce::Rectangle<float> area, const Palette& p = pal(), bool active = true)
 {
-    const auto base = active ? p.selection : inactiveSelection (p);
-    if (p.style == Style::bevel) { g.setColour (base); g.fillRect (area); return; }
-
-    const auto fx = effectsOf (p);
-    const float dim = isDark (p) ? 0.5f : 1.0f;
+    const auto look = selectionLook (p, active);
+    if (! look.hasGradient && ! look.hasOutline && look.glossAlpha <= 0.0f && look.rimAlpha <= 0.0f)
+    {
+        g.setColour (look.top);
+        g.fillRect (area);
+        return;
+    }
     const auto box = area.reduced (0.5f);
-    const float corner = juce::jmin (fx.radius, box.getHeight() * 0.5f);
-
-    if (p.style == Style::gel)
+    const float corner = juce::jmin (look.radius, box.getHeight() * 0.5f);
+    g.setGradientFill (juce::ColourGradient (look.top, 0.0f, box.getY(), look.bottom, 0.0f, box.getBottom(), false));
+    g.fillRoundedRectangle (box, corner);
+    if (look.glossAlpha > 0.0f)
     {
-        g.setGradientFill (juce::ColourGradient (base.brighter (0.18f), 0.0f, box.getY(), base.darker (0.12f), 0.0f, box.getBottom(), false));
-        g.fillRoundedRectangle (box, corner);
-        g.setColour (juce::Colours::white.withAlpha (fx.innerHighlight * 0.6f * dim));
-        g.fillRect (box.getX() + corner, box.getY() + 1.0f, box.getWidth() - 2.0f * corner, 1.0f);
-    }
-    else
-    {
-        g.setGradientFill (juce::ColourGradient (base.brighter (0.1f), 0.0f, box.getY(), base.darker (0.15f), 0.0f, box.getBottom(), false));
-        g.fillRoundedRectangle (box, corner);
-        g.setColour (juce::Colours::white.withAlpha (fx.gloss * 0.6f * dim));
+        g.setColour (juce::Colours::white.withAlpha (look.glossAlpha));
         g.fillRoundedRectangle (box.withHeight (box.getHeight() * 0.5f), corner);
-        g.setColour (juce::Colours::white.withAlpha (fx.innerHighlight * 0.45f * dim));
-        g.drawRoundedRectangle (box.reduced (1.0f), juce::jmax (0.0f, corner - 1.0f), 1.0f);
     }
-    g.setColour (base.darker (active ? 0.4f : 0.25f));
-    g.drawRoundedRectangle (box, corner, 1.0f);
+    if (look.rimAlpha > 0.0f)
+    {
+        g.setColour (juce::Colours::white.withAlpha (look.rimAlpha));
+        if (p.style == Style::glass) g.drawRoundedRectangle (box.reduced (1.0f), juce::jmax (0.0f, corner - 1.0f), 1.0f);
+        else g.fillRect (box.getX() + corner, box.getY() + 1.0f, box.getWidth() - 2.0f * corner, 1.0f);
+    }
+    if (look.hasOutline)
+    {
+        g.setColour (look.outline);
+        g.drawRoundedRectangle (box, corner, 1.0f);
+    }
 }
 
 // The background of a list, text field, menu or similar: the window colour, with a shadow just inside the top edge
@@ -466,8 +512,8 @@ inline void paintFieldBackground (juce::Graphics& g, juce::Rectangle<int> area, 
 {
     g.setColour (p.window);
     g.fillRect (area);
-    if (p.style == Style::bevel || area.isEmpty()) return;
-    g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (isDark (p) ? 0.3f : 0.08f), 0.0f, (float) area.getY(),
+    if (effectsOf (p).fieldShade <= 0.0f || area.isEmpty()) return;
+    g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (juce::jmin (1.0f, effectsOf (p).fieldShade * (isDark (p) ? 3.75f : 1.0f))), 0.0f, (float) area.getY(),
                                              juce::Colours::transparentBlack, 0.0f, (float) area.getY() + 6.0f, false));
     g.fillRect (area);
 }
@@ -751,18 +797,19 @@ public:
     {
         g.fillAll (pal().face);
         bevel (g, { 0, 0, w, h }, true);
-        g.setColour (pal().selection);
-        if (value >= 0.0 && value <= 1.0)   // segmented blocks
+        // Segmented blocks, each drawn in the selection look (flat in bevel, a gradient in gel and glass)
+        auto block = [] (juce::Graphics& gg, int bx, int bw, int bh) { paintSelection (gg, juce::Rectangle<float> ((float) bx, 3.0f, (float) bw, (float) bh), pal()); };
+        if (value >= 0.0 && value <= 1.0)
         {
             const int end = 3 + juce::roundToInt (value * (w - 6));
             for (int x = 3; x < end; x += 10)
-                g.fillRect (x, 3, juce::jmin (8, end - x), h - 6);
+                block (g, x, juce::jmin (8, end - x), h - 6);
         }
         else
         {
             const int start = (int) (juce::Time::getMillisecondCounter() / 8 % (juce::uint32) juce::jmax (1, w - 36));
             for (int i = 0; i < 3; ++i)
-                g.fillRect (3 + start + i * 10, 3, 8, h - 6);
+                block (g, 3 + start + i * 10, 8, h - 6);
         }
     }
 
@@ -827,11 +874,10 @@ public:
                            juce::Slider::SliderStyle, juce::Slider&) override
     {
         const juce::Rectangle<int> track (x, y + h / 2 - 3, w, 6);
-        g.setColour (pal().window);
-        g.fillRect (track);
+        paintFieldBackground (g, track);
         bevel (g, track, true);
-        g.setColour (pal().selection); // filled up to the thumb
-        g.fillRect (track.reduced (1, 2).withRight ((int) pos));
+        // filled up to the thumb, in the selection look (a gradient in gel and glass)
+        paintSelection (g, track.reduced (1, 1).withRight ((int) pos).toFloat(), pal());
         const juce::Rectangle<int> thumb ((int) pos - 5, y + h / 2 - 10, 11, 20);
         raised (g, thumb, false, false);
     }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   makePalette, themes, colourChoices, find, contains, addTheme, addColourChoice, contrastRatio, withAccent,
-  loadThemes, effectsOf, loadChoice, saveChoice, applyToDocument, resolve, toHex, parseColour, isDark, tokenNames,
+  loadThemes, effectsOf, selectionLook, loadChoice, saveChoice, applyToDocument, resolve, toHex, parseColour, isDark, tokenNames,
 } from '../src/classic-look.js';
 
 const spec = (name) => readFileSync(new URL('../../spec/' + name, import.meta.url), 'utf8');
@@ -111,4 +111,30 @@ test('effects: style defaults, theme overrides, and bad values change nothing', 
   assert.throws(() => loadThemes('{"themes":[{"id":"x","effects":{"shiny":1}}]}'), /unknown effect/);
   assert.throws(() => loadThemes('{"themes":[{"id":"x","effects":{"gloss":2}}]}'), /0 to 1/);
   assert.ok(!contains('x'));
+});
+
+test('effects and selection looks match the JUCE values', () => {
+  const near = (a, b, what) => assert.ok(Math.abs(a - b) < 1e-6, what);
+  for (const g of golden.palettes) {
+    const p = makePalette(g.theme, g.mode === 'dark', g.colour);
+    const label = `${g.theme} ${g.mode} ${g.colour}`;
+    const fx = effectsOf(p);
+    for (const [k, v] of Object.entries(g.effects)) near(fx[k], v, `${label} ${k}`);
+    for (const state of ['active', 'inactive']) {
+      const look = selectionLook(p, state === 'active'), want = g.selection[state];
+      assert.equal(toHex(look.top), want.top, `${label} ${state} top`);
+      assert.equal(toHex(look.bottom), want.bottom, `${label} ${state} bottom`);
+      assert.equal(toHex(look.outline), want.outline, `${label} ${state} outline`);
+      near(look.rimAlpha, want.rimAlpha, `${label} rim`);
+      near(look.glossAlpha, want.glossAlpha, `${label} gloss`);
+    }
+  }
+});
+
+test('selection effects can be tuned from a theme file', () => {
+  loadThemes('{"themes":[{"id":"flatsel","base":"glass","effects":{"selectionLift":0,"selectionSink":0,"selectionOutline":0,"selectionGloss":0}}]}');
+  const look = selectionLook(find('flatsel'));
+  assert.deepEqual(look.top, look.bottom);
+  assert.equal(look.hasOutline, false);
+  assert.equal(look.glossAlpha, 0);
 });

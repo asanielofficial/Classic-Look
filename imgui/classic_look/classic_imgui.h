@@ -92,8 +92,69 @@ inline void applyPalette (ImGuiStyle& style, const Palette& p)
     style.WindowBorderSize = style.FrameBorderSize = style.PopupBorderSize = 1.0f;
 }
 
+inline ThemeChoice& currentChoice() { static ThemeChoice c; return c; } // the choice last passed to apply()
+
+// Paints a selection highlight from selectionLook(): flat when the style has no gradient, otherwise a gradient with an
+// outline; gel adds a light line along the top and glass a gloss over the upper half and a rim just inside the edge.
+// active = false is a list without focus.
+inline void paintSelection (ImDrawList* list, ImVec2 min, ImVec2 max, const Palette& p, bool active = true)
+{
+    const auto look = selectionLook (p, active);
+    if (! look.hasGradient && ! look.hasOutline && look.glossAlpha <= 0.0f && look.rimAlpha <= 0.0f)
+    {
+        list->AddRectFilled (min, max, toImU32 (look.top));
+        return;
+    }
+    const ImVec2 a (min.x + 0.5f, min.y + 0.5f), b (max.x - 0.5f, max.y - 0.5f);
+    const float corner = std::min (look.radius, (b.y - a.y) * 0.5f);
+    // Rounded corners with a gradient: fill the rounded shape with the middle colour, then lay the gradient over the
+    // straight part, leaving the corner radius uncovered at the left and right.
+    list->AddRectFilled (a, b, toImU32 (mix (look.top, look.bottom, 0.5f)), corner);
+    const ImVec2 inner0 (a.x + corner, a.y), inner1 (b.x - corner, b.y);
+    list->AddRectFilledMultiColor (inner0, inner1, toImU32 (look.top), toImU32 (look.top), toImU32 (look.bottom), toImU32 (look.bottom));
+    if (look.glossAlpha > 0.0f)
+        list->AddRectFilled (a, ImVec2 (b.x, a.y + (b.y - a.y) * 0.5f), IM_COL32 (255, 255, 255, (int) std::lround (look.glossAlpha * 255)), corner);
+    if (look.rimAlpha > 0.0f)
+    {
+        const ImU32 white = IM_COL32 (255, 255, 255, (int) std::lround (look.rimAlpha * 255));
+        if (p.style == Style::Glass) list->AddRect (ImVec2 (a.x + 1, a.y + 1), ImVec2 (b.x - 1, b.y - 1), white, std::max (0.0f, corner - 1), 0, 1.0f);
+        else list->AddLine (ImVec2 (a.x + corner, a.y + 1.5f), ImVec2 (b.x - corner, a.y + 1.5f), white);
+    }
+    if (look.hasOutline) list->AddRect (a, b, toImU32 (look.outline), corner, 0, 1.0f);
+}
+
+// The background of a list, text field or similar: the window colour with a shadow just inside the top edge in gel and
+// glass, stronger on dark palettes.
+inline void paintFieldBackground (ImDrawList* list, ImVec2 min, ImVec2 max, const Palette& p)
+{
+    list->AddRectFilled (min, max, toImU32 (p.window));
+    const float shade = fieldShade (p);
+    if (shade <= 0.0f) return;
+    const ImU32 top = IM_COL32 (0, 0, 0, (int) std::lround (shade * 255));
+    list->AddRectFilledMultiColor (min, ImVec2 (max.x, std::min (max.y, min.y + 6.0f)), top, top, IM_COL32 (0, 0, 0, 0), IM_COL32 (0, 0, 0, 0));
+}
+
+// ImGui::Selectable drawn with the theme's selection look instead of the flat header colour. Takes the same arguments.
+// A list without window focus shows the muted selection.
+inline bool Selectable (const char* label, bool selected, ImGuiSelectableFlags flags = 0, ImVec2 size = ImVec2 (0, 0))
+{
+    const auto palette = makePalette (currentChoice());
+    ImDrawList* list = ImGui::GetWindowDrawList();
+    list->ChannelsSplit (2);
+    list->ChannelsSetCurrent (1);
+    ImGui::PushStyleColor (ImGuiCol_Header, ImVec4 (0, 0, 0, 0));
+    ImGui::PushStyleColor (ImGuiCol_HeaderActive, ImVec4 (0, 0, 0, 0));
+    const bool clicked = ImGui::Selectable (label, selected, flags, size);
+    ImGui::PopStyleColor (2);
+    list->ChannelsSetCurrent (0);
+    if (selected)
+        paintSelection (list, ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), palette, ImGui::IsWindowFocused (ImGuiFocusedFlags_RootAndChildWindows));
+    list->ChannelsMerge();
+    return clicked;
+}
+
 // Applies the choice to the current ImGui context.
-inline void apply (const ThemeChoice& choice) { applyPalette (ImGui::GetStyle(), makePalette (choice)); }
+inline void apply (const ThemeChoice& choice) { currentChoice() = choice; applyPalette (ImGui::GetStyle(), makePalette (choice)); }
 
 // Draws "Dark Mode" and the "Theme" and "Color" submenus inside an open menu or menu bar.
 // Returns true when the choice changed; it is applied already. Save it as you like.

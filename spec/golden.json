@@ -25,6 +25,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#000080",
+          "bottom": "#000080",
+          "outline": "#000080",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#9292a3",
+          "bottom": "#9292a3",
+          "outline": "#9292a3",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -50,6 +83,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#0f7c80",
+          "bottom": "#0f7c80",
+          "outline": "#0f7c80",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#94a3a3",
+          "bottom": "#94a3a3",
+          "outline": "#94a3a3",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -75,6 +141,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#3a7d32",
+          "bottom": "#3a7d32",
+          "outline": "#3a7d32",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#99a298",
+          "bottom": "#99a298",
+          "outline": "#99a298",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -100,6 +199,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#6b3fa0",
+          "bottom": "#6b3fa0",
+          "outline": "#6b3fa0",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#aaa5b2",
+          "bottom": "#aaa5b2",
+          "outline": "#aaa5b2",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -125,6 +257,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#b03038",
+          "bottom": "#b03038",
+          "outline": "#b03038",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#b9a8a9",
+          "bottom": "#b9a8a9",
+          "outline": "#b9a8a9",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -150,6 +315,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#b35c00",
+          "bottom": "#b35c00",
+          "outline": "#b35c00",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#baaea2",
+          "bottom": "#baaea2",
+          "outline": "#baaea2",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -175,6 +373,39 @@
         "buttonTop": "#c0c0c0",
         "buttonBottom": "#c0c0c0",
         "hover": "#c0c0c0"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#5f6368",
+          "bottom": "#5f6368",
+          "outline": "#5f6368",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#979898",
+          "bottom": "#979898",
+          "outline": "#979898",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -200,6 +431,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#2f62b5",
+          "bottom": "#2f62b5",
+          "outline": "#2f62b5",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#606772",
+          "bottom": "#606772",
+          "outline": "#606772",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -225,6 +489,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#0f7c80",
+          "bottom": "#0f7c80",
+          "outline": "#0f7c80",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#4b5a5b",
+          "bottom": "#4b5a5b",
+          "outline": "#4b5a5b",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -250,6 +547,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#3a7d32",
+          "bottom": "#3a7d32",
+          "outline": "#3a7d32",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#50594f",
+          "bottom": "#50594f",
+          "outline": "#50594f",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -275,6 +605,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#6b3fa0",
+          "bottom": "#6b3fa0",
+          "outline": "#6b3fa0",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#625c69",
+          "bottom": "#625c69",
+          "outline": "#625c69",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -300,6 +663,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#b03038",
+          "bottom": "#b03038",
+          "outline": "#b03038",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#705f60",
+          "bottom": "#705f60",
+          "outline": "#705f60",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -325,6 +721,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#b35c00",
+          "bottom": "#b35c00",
+          "outline": "#b35c00",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#726659",
+          "bottom": "#726659",
+          "outline": "#726659",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -350,6 +779,39 @@
         "buttonTop": "#3c3c3c",
         "buttonBottom": "#3c3c3c",
         "hover": "#3c3c3c"
+      },
+      "effects": {
+        "radius": 0.0,
+        "titleRadius": 0.0,
+        "gloss": 0.0,
+        "innerHighlight": 0.0,
+        "glow": 0.0,
+        "titleSheen": 0.0,
+        "windowSheen": 0.0,
+        "windowGradient": 0.0,
+        "selectionLift": 0.0,
+        "selectionSink": 0.0,
+        "selectionOutline": 0.0,
+        "selectionRim": 0.0,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.0
+      },
+      "selection": {
+        "active": {
+          "top": "#5f6368",
+          "bottom": "#5f6368",
+          "outline": "#5f6368",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#4e4f50",
+          "bottom": "#4e4f50",
+          "outline": "#4e4f50",
+          "rimAlpha": 0.0,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -375,6 +837,39 @@
         "buttonTop": "#ffffff",
         "buttonBottom": "#e3e1d4",
         "hover": "#f8b331"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#5080cd",
+          "bottom": "#2b5eaf",
+          "outline": "#234b8c",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#cfd4d6",
+          "bottom": "#b1b7b8",
+          "outline": "#9fa4a5",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -402,6 +897,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#17595c",
         "titleButton": "#1b8286"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#338f93",
+          "bottom": "#0d6e72",
+          "outline": "#0a585b",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#b8c3bc",
+          "bottom": "#99a59d",
+          "outline": "#89948c",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -429,6 +957,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#1f5d18",
         "titleButton": "#27881b"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#589051",
+          "bottom": "#336f2c",
+          "outline": "#295923",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#bcc2b2",
+          "bottom": "#9ea493",
+          "outline": "#8d9384",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -456,6 +1017,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#6b2db4",
         "titleButton": "#9843ff"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#815cae",
+          "bottom": "#5f388e",
+          "outline": "#4c2d72",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#ccc5c8",
+          "bottom": "#aea6aa",
+          "outline": "#9c9598",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -483,6 +1077,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#98262d",
         "titleButton": "#e02d38"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#bc4f56",
+          "bottom": "#9d2a32",
+          "outline": "#7d2228",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#d8c7c1",
+          "bottom": "#baa9a2",
+          "outline": "#a79891",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -510,6 +1137,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#71481d",
         "titleButton": "#a86622"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#be7426",
+          "bottom": "#9f5200",
+          "outline": "#7f4100",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#d8cdbb",
+          "bottom": "#bbaf9c",
+          "outline": "#a89d8c",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -537,6 +1197,39 @@
         "hover": "#f8b331",
         "buttonOutline": "#4c5158",
         "titleButton": "#6f7680"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#777a7f",
+          "bottom": "#54585c",
+          "outline": "#43464a",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#bbbab3",
+          "bottom": "#9c9b94",
+          "outline": "#8c8b84",
+          "rimAlpha": 0.330000013113022,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -562,6 +1255,39 @@
         "buttonTop": "#56534a",
         "buttonBottom": "#3c3a33",
         "hover": "#c98f24"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#5080cd",
+          "bottom": "#2b5eaf",
+          "outline": "#234b8c",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#7a8087",
+          "bottom": "#585e65",
+          "outline": "#4f545b",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -589,6 +1315,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#56989a",
         "titleButton": "#1b8286"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#338f93",
+          "bottom": "#0d6e72",
+          "outline": "#0a585b",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#646f6d",
+          "bottom": "#414c4a",
+          "outline": "#3a4442",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -616,6 +1375,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#5f9c57",
         "titleButton": "#27881b"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#589051",
+          "bottom": "#336f2c",
+          "outline": "#295923",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#696e63",
+          "bottom": "#454b3f",
+          "outline": "#3e4438",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -643,6 +1435,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#a47ad8",
         "titleButton": "#9843ff"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#815cae",
+          "bottom": "#5f388e",
+          "outline": "#4c2d72",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#777179",
+          "bottom": "#544e56",
+          "outline": "#4c464d",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -670,6 +1495,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#ce7379",
         "titleButton": "#e02d38"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#bc4f56",
+          "bottom": "#9d2a32",
+          "outline": "#7d2228",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#837471",
+          "bottom": "#61514e",
+          "outline": "#574846",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -697,6 +1555,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#ab8660",
         "titleButton": "#a86622"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#be7426",
+          "bottom": "#9f5200",
+          "outline": "#7f4100",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#84796c",
+          "bottom": "#635749",
+          "outline": "#584e41",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -724,6 +1615,39 @@
         "hover": "#c98f24",
         "buttonOutline": "#898d94",
         "titleButton": "#6f7680"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 7.0,
+        "gloss": 0.280000001192093,
+        "innerHighlight": 0.550000011920929,
+        "glow": 0.600000023841858,
+        "titleSheen": 0.180000007152557,
+        "windowSheen": 0.0,
+        "windowGradient": 0.029999999329448,
+        "selectionLift": 0.180000007152557,
+        "selectionSink": 0.119999997317791,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.330000013113022,
+        "selectionGloss": 0.0,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#777a7f",
+          "bottom": "#54585c",
+          "outline": "#43464a",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        },
+        "inactive": {
+          "top": "#676663",
+          "bottom": "#434240",
+          "outline": "#3c3c39",
+          "rimAlpha": 0.165000006556511,
+          "glossAlpha": 0.0
+        }
       }
     },
     {
@@ -749,6 +1673,39 @@
         "buttonTop": "#f3f3f3",
         "buttonBottom": "#d2d2d2",
         "hover": "#3c7fb1"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#45a2ff",
+          "bottom": "#2c85dd",
+          "outline": "#246db6",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#deebf7",
+          "bottom": "#becad6",
+          "outline": "#afbac5",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -778,6 +1735,39 @@
         "hoverTop": "#e6f8f8",
         "hoverBottom": "#99dee1",
         "titleButton": "#b0d8d9"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#24878b",
+          "bottom": "#0d6b6f",
+          "outline": "#0a585b",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#b5c3c3",
+          "bottom": "#97a4a5",
+          "outline": "#8b9798",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -807,6 +1797,39 @@
         "hoverTop": "#e8f9e6",
         "hoverBottom": "#a2e39a",
         "titleButton": "#b5dbb0"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#4b8844",
+          "bottom": "#326c2b",
+          "outline": "#295923",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#b9c2b9",
+          "bottom": "#9ba39a",
+          "outline": "#8f968e",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -836,6 +1859,39 @@
         "hoverTop": "#f8f2ff",
         "hoverBottom": "#e1c8ff",
         "titleButton": "#ddc7f7"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#7850a8",
+          "bottom": "#5d368b",
+          "outline": "#4c2d72",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#cac4d0",
+          "bottom": "#aba6b1",
+          "outline": "#9d98a3",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -865,6 +1921,39 @@
         "hoverTop": "#fff0f1",
         "hoverBottom": "#ffc4c7",
         "titleButton": "#f5c5c8"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#b7424a",
+          "bottom": "#992930",
+          "outline": "#7d2228",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#d7c7c8",
+          "bottom": "#b7a8a9",
+          "outline": "#a89b9c",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -894,6 +1983,39 @@
         "hoverTop": "#fcf3e9",
         "hoverBottom": "#f1cba4",
         "titleButton": "#e3cdb7"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#b96a17",
+          "bottom": "#9b5000",
+          "outline": "#7f4100",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#d8cdc2",
+          "bottom": "#b9aea3",
+          "outline": "#aaa096",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -923,6 +2045,39 @@
         "hoverTop": "#f3f4f6",
         "hoverBottom": "#cdd2d9",
         "titleButton": "#cdd1d5"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#6d7175",
+          "bottom": "#52565a",
+          "outline": "#43464a",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        },
+        "inactive": {
+          "top": "#b8b9b9",
+          "bottom": "#999a9b",
+          "outline": "#8d8e8f",
+          "rimAlpha": 0.319999992847443,
+          "glossAlpha": 0.270000010728836
+        }
       }
     },
     {
@@ -948,6 +2103,39 @@
         "buttonTop": "#4a4e55",
         "buttonBottom": "#33363c",
         "hover": "#4f9fd6"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#418ad5",
+          "bottom": "#286eb5",
+          "outline": "#215a95",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#6f7a86",
+          "bottom": "#545e6a",
+          "outline": "#4d5761",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -977,6 +2165,39 @@
         "hoverTop": "#356869",
         "hoverBottom": "#1f4a4b",
         "titleButton": "#396768"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#24878b",
+          "bottom": "#0d6b6f",
+          "outline": "#0a585b",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#546265",
+          "bottom": "#3a484a",
+          "outline": "#354244",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -1006,6 +2227,39 @@
         "hoverTop": "#3b6a36",
         "hoverBottom": "#244b1f",
         "titleButton": "#3f693a"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#4b8844",
+          "bottom": "#326c2b",
+          "outline": "#295923",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#58615a",
+          "bottom": "#3e4740",
+          "outline": "#39413b",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -1035,6 +2289,39 @@
         "hoverTop": "#724f9c",
         "hoverBottom": "#53337b",
         "titleButton": "#705194"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#7850a8",
+          "bottom": "#5d368b",
+          "outline": "#4c2d72",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#696472",
+          "bottom": "#4e4956",
+          "outline": "#484450",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -1064,6 +2351,39 @@
         "hoverTop": "#924a4e",
         "hoverBottom": "#702e32",
         "titleButton": "#8d4d51"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#b7424a",
+          "bottom": "#992930",
+          "outline": "#7d2228",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#756769",
+          "bottom": "#5a4c4f",
+          "outline": "#534648",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -1093,6 +2413,39 @@
         "hoverTop": "#765a3c",
         "hoverBottom": "#573e24",
         "titleButton": "#745b40"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#b96a17",
+          "bottom": "#9b5000",
+          "outline": "#7f4100",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#766d63",
+          "bottom": "#5b5249",
+          "outline": "#544c43",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     },
     {
@@ -1122,6 +2475,39 @@
         "hoverTop": "#5c6064",
         "hoverBottom": "#404448",
         "titleButton": "#5d6064"
+      },
+      "effects": {
+        "radius": 3.0,
+        "titleRadius": 6.0,
+        "gloss": 0.449999988079071,
+        "innerHighlight": 0.699999988079071,
+        "glow": 0.800000011920929,
+        "titleSheen": 0.400000005960464,
+        "windowSheen": 0.219999998807907,
+        "windowGradient": 0.059999998658895,
+        "selectionLift": 0.100000001490116,
+        "selectionSink": 0.150000005960464,
+        "selectionOutline": 0.400000005960464,
+        "selectionRim": 0.319999992847443,
+        "selectionGloss": 0.270000010728836,
+        "inactiveSelection": 0.550000011920929,
+        "fieldShade": 0.079999998211861
+      },
+      "selection": {
+        "active": {
+          "top": "#6d7175",
+          "bottom": "#52565a",
+          "outline": "#43464a",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        },
+        "inactive": {
+          "top": "#56585b",
+          "bottom": "#3c3e41",
+          "outline": "#38393c",
+          "rimAlpha": 0.159999996423721,
+          "glossAlpha": 0.135000005364418
+        }
       }
     }
   ]

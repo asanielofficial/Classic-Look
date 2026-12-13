@@ -27,4 +27,13 @@ inline const BuiltinColour builtinColours[] = {
     { "orange", "Orange", 0xb35c00 },
     { "graphite", "Graphite", 0x5f6368 },
 };
+
+inline constexpr int effectCount = 15;
+inline const char* const effectNames[effectCount] = { "radius", "titleRadius", "gloss", "innerHighlight", "glow", "titleSheen", "windowSheen", "windowGradient", "selectionLift", "selectionSink", "selectionOutline", "selectionRim", "selectionGloss", "inactiveSelection", "fieldShade" };
+// Defaults per style, in the order of effectNames: bevel, gel, glass.
+inline const float builtinEffects[3][effectCount] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.55f, 0.0f },
+    { 3.0f, 7.0f, 0.28f, 0.55f, 0.6f, 0.18f, 0.0f, 0.03f, 0.18f, 0.12f, 0.4f, 0.33f, 0.0f, 0.55f, 0.08f },
+    { 3.0f, 6.0f, 0.45f, 0.7f, 0.8f, 0.4f, 0.22f, 0.06f, 0.1f, 0.15f, 0.4f, 0.32f, 0.27f, 0.55f, 0.08f },
+};
 } // namespace classic

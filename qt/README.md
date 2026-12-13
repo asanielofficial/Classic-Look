@@ -27,3 +27,11 @@ The core (`classic_core.h`, no Qt) has `makePalette`, `themes()`, `colourChoices
 ```sh
 cd qt && cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
 ```
+
+## Selections and backgrounds
+
+`classic::paintSelection (painter, rect, palette, active)` draws the style's selection look (flat, gel gradient or glass
+two-tone, muted when `active` is false) and `classic::paintFieldBackground (painter, rect, palette)` draws the sunken
+list and field background. `classic::SelectionDelegate` is an item delegate that uses them: set it on any item view with
+`view->setItemDelegate (new classic::SelectionDelegate (view))` and call `setPalette (makePalette (choice))` when the
+choice changes. The look follows the theme's `effects`, so changing `selectionLift` and the others changes it.

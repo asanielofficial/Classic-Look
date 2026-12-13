@@ -1,5 +1,7 @@
 #include "classic_look/classic_qt.h"
+#include <QImage>
 #include <QMenu>
+#include <QPainter>
 #include <QTemporaryDir>
 #include <cstdio>
 
@@ -21,6 +23,31 @@ int main (int argc, char** argv)
     apply (choice);
     CHECK (QApplication::palette().color (QPalette::Highlight) == toQColor (makePalette (choice).selection));
     CHECK (QApplication::style()->objectName().toLower() == "fusion");
+
+    {
+        // paintSelection: flat in bevel; gradient with an outline in gel; muted when inactive
+        QImage image (40, 20, QImage::Format_ARGB32);
+        auto pixel = [&] (const char* theme, bool active, int y) {
+            const auto pal = makePalette (theme, false, "default");
+            image.fill (Qt::white);
+            QPainter painter (&image);
+            paintSelection (painter, QRectF (0, 0, 40, 20), pal, active);
+            painter.end();
+            return image.pixelColor (20, y);
+        };
+        CHECK (pixel ("bevel", true, 3) == pixel ("bevel", true, 16));
+        CHECK (pixel ("bevel", true, 10) == toQColor (makePalette ("bevel", false, "default").selection));
+        CHECK (pixel ("gel", true, 4) != pixel ("gel", true, 16));
+        CHECK (pixel ("gel", false, 10) != pixel ("gel", true, 10));
+        QImage field (40, 20, QImage::Format_ARGB32);
+        field.fill (Qt::black);
+        const auto gelPal = makePalette ("gel", false, "default");
+        QPainter fp (&field);
+        paintFieldBackground (fp, QRectF (0, 0, 40, 20), gelPal);
+        fp.end();
+        CHECK (field.pixelColor (20, 0) != field.pixelColor (20, 15));
+        CHECK (field.pixelColor (20, 15) == toQColor (gelPal.window));
+    }
 
     QTemporaryDir dir;
     const auto path = dir.filePath ("settings.ini");
